@@ -206,13 +206,13 @@
    "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
    "appels": 8,
    "tronques": [],
-   "n": 67,
-   "postes": 81,
+   "n": 65,
+   "postes": 75,
    "par_metier": {
     "M1718": 19,
     "M1716": 7,
     "M1705": 12,
-    "M1703": 3,
+    "M1703": 1,
     "M1620": 12,
     "M1706": 1,
     "M1430": 6,
@@ -220,12 +220,12 @@
    },
    "contrats": {
     "Apprentissage ou professionnalisation": 37,
-    "Apprentissage": 29,
+    "Apprentissage": 27,
     "Professionnalisation": 1
    },
    "diplome": {
-    "6": 21,
-    "inconnu": 21,
+    "6": 20,
+    "inconnu": 20,
     "7": 17,
     "5": 6,
     "4": 1,
@@ -233,8 +233,8 @@
    },
    "sources": {
     "Hellowork": 29,
-    "offres_emploi_lba": 18,
-    "France Travail": 13,
+    "offres_emploi_lba": 17,
+    "France Travail": 12,
     "Meteojob": 2,
     "APEC": 2,
     "Jobs that make sense": 1,
@@ -244,12 +244,11 @@
    "departements": {
     "75": 13,
     "92": 8,
-    "78": 5,
     "69": 4,
     "91": 4,
+    "78": 4,
     "59": 3,
     "49": 3,
-    "94": 3,
     "93": 2,
     "17": 2,
     "84": 2,
@@ -257,6 +256,7 @@
     "31": 2,
     "74": 2,
     "01": 2,
+    "94": 2,
     "inconnu": 1,
     "95": 1,
     "57": 1,
@@ -271,15 +271,15 @@
    "zones": {
     "Puy-de-Dôme": 0,
     "Auvergne-Rhône-Alpes": 9,
-    "Île-de-France": 36
+    "Île-de-France": 34
    },
    "fraicheur": {
     "7 à 30 jours": 41,
-    "moins de 7 jours": 16,
-    "1 à 3 mois": 10
+    "moins de 7 jours": 15,
+    "1 à 3 mois": 9
    },
    "teletravail": {
-    "non précisé": 49,
+    "non précisé": 47,
     "onsite": 12,
     "hybrid": 5,
     "remote": 1
@@ -287,14 +287,14 @@
    "taille": {
     "non précisée": 16,
     "Non diffusé": 8,
-    "1 ou 2 salariés": 6,
+    "1 ou 2 salariés": 5,
     "10 à 19 salariés": 5,
     "20 à 49 salariés": 5,
     "100 à 199 salariés": 5,
     "2 000 à 4 999 salariés": 4,
     "500 à 999 salariés": 4,
     "6 à 9 salariés": 3,
-    "50 à 99 salariés": 3,
+    "50 à 99 salariés": 2,
     "10 000 salariés et plus": 2,
     "250 à 499 salariés": 2,
     "3 à 5 salariés": 1,
@@ -302,8 +302,8 @@
     "200 à 249 salariés": 1,
     "1 000 à 1 999 salariés": 1
    },
-   "venues_de_france_travail": 13,
-   "retrouvees_dans_france_travail": 2
+   "venues_de_france_travail": 12,
+   "retrouvees_dans_france_travail": 12
   }
  ],
  "serie": [
@@ -570,7 +570,7 @@
   {
    "date": "2026-11-26",
    "canal": "lba",
-   "offres": 67
+   "offres": 65
   }
  ]
 }
