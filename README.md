@@ -4,7 +4,9 @@
 
 Fork du dépôt [VincentFavarin/metier](https://github.com/VincentFavarin/metier) : seuls les **8 métiers du
 marketing** sont gardés, et un **deuxième canal de recrutement** est ajouté (La bonne alternance),
-pour comparer les offres selon le canal. Les liens des pages ci-dessous mènent au site d'origine.
+pour comparer les offres selon le canal. Le métier principal est **chef(fe) de projet marketing
+digital**, reconnu à l'intitulé des offres (voir plus bas). Les liens des pages ci-dessous mènent
+au site d'origine.
 
 Le site est mis à jour chaque matin par une Action GitHub : elle interroge
 l'API France Travail, enregistre les offres du jour et publie les chiffres.
@@ -25,12 +27,21 @@ API → données → Action planifiée → page GitHub Pages.
 
 ## Le métier, tel que le marché le nomme
 
-- **Intitulé principal** : chargé / chargée de marketing digital
-- **Variantes rencontrées dans les offres** : chef de projet marketing digital,
-  chef de produit digital, traffic manager, CRM manager, chargé d'acquisition
-- **Code ROME** : **M1718** — Chargé / Chargée de marketing digital
-  (le README disait M1705 « Marketing » ; c'est la première extraction qui a
-  donné le bon code : 14 offres sur 22 étaient en M1718)
+- **Intitulé principal** : chef / cheffe de projet marketing digital
+- **Variantes rencontrées dans les offres** : chef de projet marketing, chef de projet
+  webmarketing, chef de projet SEO / acquisition / e-commerce, project manager digital
+- **Code ROME** : **aucun**. France Travail n'a pas de code « chef de projet marketing » :
+  ces offres sont réparties entre M1718 (chargé de marketing digital), M1705, M1716,
+  M1711, M1620… Le site les reconnaît donc **à l'intitulé**, quel que soit leur code
+  (métier « CPMD », affiché « par intitulé » dans les filtres) :
+  « chef de projet » ou « project manager » **et** un mot du marketing digital (marketing,
+  digital, web, SEO, SEA, acquisition, e-commerce, CRM, réseaux sociaux, emailing, contenu,
+  brand…), sans les projets informatiques ou industriels (Digital Workplace, ERP, BTP…).
+  Au 26/11/2026 : 25 offres.
+- Jusqu'au 26/11/2026, le métier suivi était **M1718 — Chargé / Chargée de marketing
+  digital** (14 offres sur 22 de la première extraction y étaient). M1718 est toujours
+  interrogé chaque jour, car il porte la moitié des offres de chef de projet, mais ses
+  autres offres ne sont plus affichées.
 
 ## Les questions que je pose à ce marché
 
@@ -58,14 +69,36 @@ Hauts-de-Seine en tête ; 27 % des offres affichent un salaire, médiane
 
 ## Les métiers suivis
 
-23 codes ROME, choisis pour le M2 MOD parmi les 1 911 du référentiel France
-Travail (la liste vit dans `scripts/extraire.py`, `METIERS`) : le cœur
-marketing (M1718 chargé de marketing digital, M1716, M1705, M1703, M1620,
-M1706, M1430, M1711), le digital (E1113 e-commerce, D1438, E1101 community
-manager, E1124, E1405 SEO, M1886, M1426, M1719 et E1406 influence — 0 offre
-aujourd'hui, on surveille) et, décochés par défaut, la frontière avec la
-communication et le commerce (E1112, E1103, E1107, E1404, D1506, D1415 CRM).
-Au 22/09/2026 : 3 362 offres actives.
+8 codes ROME du marketing sont interrogés chaque jour (la liste vit dans
+`scripts/extraire.py`, `METIERS`) : M1718, M1716, M1705, M1703, M1620, M1706,
+M1430, M1711. Les premières extractions (septembre 2026) en couvraient 23 ; seuls
+ces 8 sont gardés dans les pages et dans la série.
+
+Ce que le site affiche n'est pas exactement la liste des codes : chaque offre est
+rangée par `metier_du_site()` (dans `scripts/extraire.py`), la même règle pour les
+pages, « Le marché bouge » et le canal La bonne alternance.
+
+| Métier sur le site | D'où viennent les offres |
+|---|---|
+| Chef(fe) de projet marketing digital | tous les codes, d'après l'intitulé (voir plus haut) |
+| Directeur(trice) marketing digital | M1716 |
+| Responsable marketing | M1705 |
+| Chef(fe) de produit marketing | M1703, seulement les intitulés avec « marketing », « brand » ou « chef de marque » (le code mêle industrie, qualité, informatique) |
+| Assistant(e) marketing | M1620 |
+| Chef(fe) de promotion des ventes | M1706 |
+| Chargé(e) d'études commerciales | M1430 |
+| Directeur(trice) du marketing | M1711 |
+| *(masqué)* Chargé(e) de marketing digital | M1718 : seules ses offres de chef de projet restent visibles |
+
+Dans chaque code, les offres de chef de projet marketing digital quittent leur ligne pour
+la première : une offre n'est jamais comptée deux fois.
+
+Les données brutes (`data/brut`) gardent **toutes** les offres des 8 codes : changer
+une règle dans `extraire.py` fait revenir ou disparaître des offres à la mise à jour
+suivante, sans rien perdre. Pour La bonne alternance, dont les offres ne sont pas
+conservées, le changement ne vaut qu'à partir du jour où il est fait.
+
+Au 26/11/2026 : 1 011 offres affichées.
 
 ## La chaîne
 
