@@ -41,13 +41,13 @@
    "date": "2026-11-26",
    "source": "France Travail — API Offres d'emploi v2",
    "requete": "une requête codeROME par métier, France entière",
-   "n": 1095,
-   "postes": 1118,
+   "n": 1096,
+   "postes": 1119,
    "par_metier": {
     "M1430": 302,
     "M1620": 113,
     "M1703": 21,
-    "M1705": 199,
+    "M1705": 200,
     "M1706": 133,
     "M1711": 33,
     "M1716": 197,
@@ -68,19 +68,19 @@
     "CDI": 588,
     "Indépendant": 175,
     "Alternance": 136,
-    "CDD": 105,
+    "CDD": 106,
     "Intérim": 90,
     "Autre": 1
    },
    "diplome": {
     "inconnu": 1045,
     "7": 17,
-    "5": 16,
+    "5": 17,
     "6": 16,
     "4": 1
    },
    "sources": {
-    "France Travail": 1095
+    "France Travail": 1096
    },
    "departements": {
     "75": 141,
@@ -107,7 +107,7 @@
     "62": 15,
     "84": 14,
     "38": 14,
-    "49": 12,
+    "49": 13,
     "26": 11,
     "14": 11,
     "74": 10,
@@ -188,15 +188,15 @@
    },
    "fraicheur": {
     "7 à 30 jours": 650,
-    "moins de 7 jours": 282,
+    "moins de 7 jours": 283,
     "1 à 3 mois": 140,
     "plus de 3 mois": 23
    },
    "teletravail": {
-    "non précisé": 1022,
+    "non précisé": 1023,
     "mentionné": 73
    },
-   "salaire_affiche": 279
+   "salaire_affiche": 280
   },
   {
    "code": "lba",
@@ -310,142 +310,142 @@
   {
    "date": "2026-09-22",
    "canal": "france-travail",
-   "offres": 1466
+   "offres": 1183
   },
   {
    "date": "2026-09-23",
    "canal": "france-travail",
-   "offres": 1485
+   "offres": 1205
   },
   {
    "date": "2026-09-24",
    "canal": "france-travail",
-   "offres": 1518
+   "offres": 1241
   },
   {
    "date": "2026-09-29",
    "canal": "france-travail",
-   "offres": 1401
+   "offres": 1131
   },
   {
    "date": "2026-09-30",
    "canal": "france-travail",
-   "offres": 1395
+   "offres": 1127
   },
   {
    "date": "2026-10-01",
    "canal": "france-travail",
-   "offres": 1394
+   "offres": 1122
   },
   {
    "date": "2026-10-02",
    "canal": "france-travail",
-   "offres": 1397
+   "offres": 1125
   },
   {
    "date": "2026-10-03",
    "canal": "france-travail",
-   "offres": 1414
+   "offres": 1136
   },
   {
    "date": "2026-10-04",
    "canal": "france-travail",
-   "offres": 1445
+   "offres": 1173
   },
   {
    "date": "2026-10-05",
    "canal": "france-travail",
-   "offres": 1440
+   "offres": 1168
   },
   {
    "date": "2026-10-06",
    "canal": "france-travail",
-   "offres": 1410
+   "offres": 1144
   },
   {
    "date": "2026-10-07",
    "canal": "france-travail",
-   "offres": 1328
+   "offres": 1052
   },
   {
    "date": "2026-10-08",
    "canal": "france-travail",
-   "offres": 1323
+   "offres": 1051
   },
   {
    "date": "2026-10-09",
    "canal": "france-travail",
-   "offres": 1402
+   "offres": 1125
   },
   {
    "date": "2026-10-10",
    "canal": "france-travail",
-   "offres": 1392
+   "offres": 1115
   },
   {
    "date": "2026-10-11",
    "canal": "france-travail",
-   "offres": 1290
+   "offres": 1004
   },
   {
    "date": "2026-10-12",
    "canal": "france-travail",
-   "offres": 1286
+   "offres": 1002
   },
   {
    "date": "2026-10-13",
    "canal": "france-travail",
-   "offres": 1396
+   "offres": 1112
   },
   {
    "date": "2026-10-14",
    "canal": "france-travail",
-   "offres": 1385
+   "offres": 1097
   },
   {
    "date": "2026-10-15",
    "canal": "france-travail",
-   "offres": 1389
+   "offres": 1097
   },
   {
    "date": "2026-10-16",
    "canal": "france-travail",
-   "offres": 1419
+   "offres": 1129
   },
   {
    "date": "2026-10-17",
    "canal": "france-travail",
-   "offres": 1440
+   "offres": 1143
   },
   {
    "date": "2026-10-18",
    "canal": "france-travail",
-   "offres": 1441
+   "offres": 1143
   },
   {
    "date": "2026-10-19",
    "canal": "france-travail",
-   "offres": 1403
+   "offres": 1116
   },
   {
    "date": "2026-10-20",
    "canal": "france-travail",
-   "offres": 1377
+   "offres": 1085
   },
   {
    "date": "2026-10-21",
    "canal": "france-travail",
-   "offres": 1357
+   "offres": 1064
   },
   {
    "date": "2026-10-22",
    "canal": "france-travail",
-   "offres": 1352
+   "offres": 1041
   },
   {
    "date": "2026-11-26",
    "canal": "france-travail",
-   "offres": 1347
+   "offres": 1096
   },
   {
    "date": "2026-09-29",
