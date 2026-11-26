@@ -29,7 +29,7 @@ import requests
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "scripts"))
-from extraire import METIERS  # noqa: E402  (la liste des métiers vit dans un seul fichier)
+from extraire import FILTRES_INTITULE, METIERS, garde  # noqa: E402  (la liste des métiers vit dans un seul fichier)
 
 # Les outils et compétences que l'on cherche dans les annonces : c'est VOTRE grille, adaptez-la.
 # Chaque entrée : libellé affiché -> variantes cherchées (mot entier, insensible à la casse).
@@ -78,13 +78,6 @@ NIVEAUX_LIBELLES = [
     ["directeur", "Directeur·rice"],
     ["autre", "Autre"],
 ]
-
-# Codes ROME trop larges : on ne garde que les offres dont l'intitulé correspond.
-# M1703 « Chef de produit » mêle industrie, qualité, informatique… : on garde le marketing.
-# Le brut (data/brut) garde toutes les offres : retirer une ligne ici les fait revenir.
-FILTRES_INTITULE = {
-    "M1703": re.compile(r"marketing|\bmkt\b|\bbrands?\b|chef(?:fe)? de marque", re.IGNORECASE),
-}
 
 # Codes de type de contrat de l'API -> libellé court lisible par un étudiant.
 CONTRATS = {
@@ -289,17 +282,18 @@ def main():
         actives = [(r["rome"], r["id"]) for r in csv.DictReader(f)]
     ids_actifs = {i for _, i in actives}
 
-    # Dernière version connue de chaque offre active (les fichiers sont lus dans l'ordre des mois).
-    versions = {}
+    # Dernière version connue de chaque offre active (les fichiers sont lus dans l'ordre des mois),
+    # et dernier intitulé de chaque offre déjà vue : il sert à recompter la série des codes filtrés.
+    versions, intitules, nb_versions = {}, {}, 0
     for f in sorted((RACINE / "data" / "brut").glob("*/*.jsonl")):
         with f.open(encoding="utf-8") as fh:
             for ligne in fh:
                 if ligne.strip():
                     v = json.loads(ligne)
+                    nb_versions += 1
+                    intitules[v["id"]] = (v.get("offre") or {}).get("intitule")
                     if v["id"] in ids_actifs:
                         versions[v["id"]] = v
-    nb_versions = sum(1 for f in (RACINE / "data" / "brut").glob("*/*.jsonl")
-                      for l in f.open(encoding="utf-8") if l.strip())
 
     geo = Geocodeur()
     offres = []
@@ -308,7 +302,7 @@ def main():
         if not v:
             continue
         o = v["offre"]
-        if rome in FILTRES_INTITULE and not FILTRES_INTITULE[rome].search(o.get("intitule") or ""):
+        if not garde(rome, o.get("intitule")):
             continue
         lieu = o.get("lieuTravail") or {}
         texte = (o.get("intitule") or "") + " " + (o.get("description") or "")
@@ -351,6 +345,17 @@ def main():
     with (RACINE / "data" / "serie.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             serie[r["date"]][r["rome"]] = int(r["total"])
+    # Codes filtrés : l'API compte tout le code ROME. On recompte, jour par jour, les seules
+    # offres actives (data/actives/<date>.csv) dont l'intitulé passe le filtre.
+    for f in jours:
+        if f.stem not in serie:
+            continue
+        with f.open(encoding="utf-8") as fh:
+            du_jour = list(csv.DictReader(fh))
+        for rome in FILTRES_INTITULE:
+            if rome in serie[f.stem]:
+                serie[f.stem][rome] = sum(1 for r in du_jour
+                                          if r["rome"] == rome and garde(rome, intitules.get(r["id"])))
 
     resume = {
         "date": jour,

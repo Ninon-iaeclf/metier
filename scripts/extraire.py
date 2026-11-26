@@ -47,6 +47,20 @@ METIERS = {
     "M1711": ("Directeur(trice) du marketing", "Marketing", True),
 }
 
+# Codes ROME trop larges : on ne garde que les offres dont l'intitulé correspond, partout
+# (pages, « Le marché bouge », canaux). M1703 « Chef de produit » mêle industrie, qualité,
+# informatique… : on garde le marketing. L'extraction, elle, garde tout dans data/brut :
+# retirer une ligne ici fait revenir les offres à la prochaine mise à jour.
+FILTRES_INTITULE = {
+    "M1703": re.compile(r"marketing|\bmkt\b|\bbrands?\b|chef(?:fe)? de marque", re.IGNORECASE),
+}
+
+
+def garde(rome, intitule):
+    """True si l'offre de ce code ROME passe le filtre d'intitulé (ou si le code n'en a pas)."""
+    rx = FILTRES_INTITULE.get(rome)
+    return rx is None or bool(rx.search(intitule or ""))
+
 TOKEN_URL = "https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=/partenaire"
 SEARCH_URL = "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search"
 

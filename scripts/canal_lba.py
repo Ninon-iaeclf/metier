@@ -33,7 +33,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extraire import METIERS, RACINE  # noqa: E402  (même liste de métiers, et lecture du .env)
+from extraire import METIERS, RACINE, garde  # noqa: E402  (mêmes métiers et filtres, lecture du .env)
 
 API = "https://api.apprentissage.beta.gouv.fr/api/job/v1/search"
 PLAFOND = 150        # résultats au plus par source et par recherche (documentation de l'API)
@@ -162,6 +162,11 @@ def main():
     par_metier, uniques, appels, tronques = {}, {}, 0, []
     for rome, (libelle, _, _) in METIERS.items():
         jobs, n_appels, tronque = offres_du_metier(cle, rome)
+        # Même filtre d'intitulé que France Travail (M1703 : seulement le marketing).
+        recues = len(jobs)
+        jobs = [j for j in jobs if garde(rome, (j.get("offer") or {}).get("title"))]
+        if len(jobs) != recues:
+            print(f"LBA {rome} : {recues - len(jobs)} offres écartées par le filtre d'intitulé")
         appels += n_appels
         if tronque:
             tronques.append(rome)
