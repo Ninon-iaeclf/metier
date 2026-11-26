@@ -60,11 +60,12 @@ REGEX_OUTILS = {nom: re.compile(r"(?<![\w-])(" + "|".join(re.escape(v) for v in 
 GEO = "https://geo.api.gouv.fr"
 
 # Niveau du poste, lu dans l'intitulé : l'ordre compte (un « directeur marketing » n'est pas
-# un « chargé »). Première expression qui correspond, en minuscules.
+# un « chargé », un « assistant chef de produit » n'est pas un « responsable »).
+# Première expression qui correspond, en minuscules.
 NIVEAUX = [
+    ("assistant", r"assistant|alternan|apprenti|stagiaire|\bstage\b|junior"),
     ("directeur", r"directeur|directrice|\bhead of\b|\bcdo\b|\bcmo\b|\bvp\b"),
     ("responsable", r"responsable|manager|\bchef|\bcheffe|\blead\b|\bhead\b"),
-    ("assistant", r"assistant|alternan|apprenti|stagiaire|\bstage\b|junior"),
     ("charge", r"charg[ée]|consultant|analyste|analyst|spécialiste|specialist|traffic|community"
                 r"|expert|technicien|conseiller|animateur|référenceur|rédacteur|designer"
                 r"|développeur|business developer|ingénieur|gestionnaire|coordinateur|superviseur"),
@@ -77,6 +78,13 @@ NIVEAUX_LIBELLES = [
     ["directeur", "Directeur·rice"],
     ["autre", "Autre"],
 ]
+
+# Codes ROME trop larges : on ne garde que les offres dont l'intitulé correspond.
+# M1703 « Chef de produit » mêle industrie, qualité, informatique… : on garde le marketing.
+# Le brut (data/brut) garde toutes les offres : retirer une ligne ici les fait revenir.
+FILTRES_INTITULE = {
+    "M1703": re.compile(r"marketing|\bmkt\b|\bbrands?\b|chef(?:fe)? de marque", re.IGNORECASE),
+}
 
 # Codes de type de contrat de l'API -> libellé court lisible par un étudiant.
 CONTRATS = {
@@ -300,6 +308,8 @@ def main():
         if not v:
             continue
         o = v["offre"]
+        if rome in FILTRES_INTITULE and not FILTRES_INTITULE[rome].search(o.get("intitule") or ""):
+            continue
         lieu = o.get("lieuTravail") or {}
         texte = (o.get("intitule") or "") + " " + (o.get("description") or "")
         t = texte.lower()
