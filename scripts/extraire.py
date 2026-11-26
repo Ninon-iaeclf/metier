@@ -40,7 +40,7 @@ METIERS = {
     "M1718": ("Chargé(e) de marketing digital", "Marketing", True),
     "M1716": ("Directeur(trice) marketing digital", "Marketing", True),
     "M1705": ("Responsable marketing", "Marketing", True),
-    "M1703": ("Chef(fe) de produit", "Marketing", True),
+    "M1703": ("Chef(fe) de produit marketing", "Marketing", True),
     "M1620": ("Assistant(e) marketing", "Marketing", True),
     "M1706": ("Chef(fe) de promotion des ventes", "Marketing", True),
     "M1430": ("Chargé(e) d'études commerciales", "Marketing", True),
