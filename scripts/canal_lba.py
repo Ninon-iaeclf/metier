@@ -33,7 +33,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extraire import METIERS, RACINE, garde  # noqa: E402  (mêmes métiers et filtres, lecture du .env)
+from extraire import METIERS, RACINE, metier_du_site, metiers_du_site  # noqa: E402  (mêmes métiers, lecture du .env)
 
 API = "https://api.apprentissage.beta.gouv.fr/api/job/v1/search"
 PLAFOND = 150        # résultats au plus par source et par recherche (documentation de l'API)
@@ -159,21 +159,26 @@ def main():
     aujourd_hui = date.today()
     jour = aujourd_hui.isoformat()
 
-    par_metier, uniques, appels, tronques = {}, {}, 0, []
+    cles_par_metier = {code: set() for code in metiers_du_site()}
+    uniques, appels, tronques = {}, 0, []
     for rome, (libelle, _, _) in METIERS.items():
         jobs, n_appels, tronque = offres_du_metier(cle, rome)
-        # Même filtre d'intitulé que France Travail (M1703 : seulement le marketing).
-        recues = len(jobs)
-        jobs = [j for j in jobs if garde(rome, (j.get("offer") or {}).get("title"))]
-        if len(jobs) != recues:
-            print(f"LBA {rome} : {recues - len(jobs)} offres écartées par le filtre d'intitulé")
         appels += n_appels
         if tronque:
             tronques.append(rome)
-        par_metier[rome] = len({cle_offre(j) for j in jobs})
+        # Même rangement que France Travail : le métier du site se lit dans l'intitulé
+        # (chef de projet marketing digital, filtre de M1703, M1718 masqué).
+        gardees = 0
         for j in jobs:
-            uniques.setdefault(cle_offre(j), j)
-        print(f"LBA {rome} {libelle} : {par_metier[rome]} offres ({n_appels} appel(s){', encore tronqué' if tronque else ''})")
+            code = metier_du_site(rome, (j.get("offer") or {}).get("title"))
+            if code:
+                gardees += 1
+                cles_par_metier[code].add(cle_offre(j))
+                uniques.setdefault(cle_offre(j), j)
+        print(f"LBA {rome} {libelle} : {len(jobs)} offres reçues, {gardees} gardées "
+              f"({n_appels} appel(s){', encore tronqué' if tronque else ''})")
+    par_metier = {code: len(cles) for code, cles in cles_par_metier.items()}
+    print("LBA par métier du site : " + ", ".join(f"{c} {n}" for c, n in par_metier.items()))
 
     offres = list(uniques.values())
     deps = Counter(departement(j) for j in offres)

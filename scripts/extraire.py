@@ -61,6 +61,52 @@ def garde(rome, intitule):
     rx = FILTRES_INTITULE.get(rome)
     return rx is None or bool(rx.search(intitule or ""))
 
+
+# Métiers du site qui ne sont pas un code ROME : on les reconnaît à l'intitulé de l'offre, quel
+# que soit son code. « Chef de projet marketing digital » n'a pas de code à lui : ses offres sont
+# réparties entre M1718, M1705, M1716… Elles quittent leur code et sont rangées sous « CPMD ».
+# Règle : « chef de projet » (ou « project manager ») ET un mot du marketing digital, sans les
+# projets informatiques ou industriels.
+CPMD_CHEF = re.compile(r"\bchef(?:fe)?\b\W*(?:de\s+)?projets?\b|\bproject\s+manager\b", re.IGNORECASE)
+CPMD_THEME = re.compile(r"marketing|\bmkt\b|\bmark\b|digital|num[ée]rique|\bweb|\bseo\b|\bsea\b|\bsem\b|\bsmo\b"
+                        r"|acquisition|e-?commerce|\bcrm\b|social|r[ée]seaux sociaux|e-?mailing|growth|content"
+                        r"|contenu|traffic|trafic|\bads\b|influence|brand|marque", re.IGNORECASE)
+CPMD_EXCLU = re.compile(r"workplace|infrastructure|\berp\b|\bsap\b|syst[èe]mes? d.information|\bsi\b|\bmoa\b"
+                        r"|\bmoe\b|industriel|\bbtp\b|travaux|marque employeur", re.IGNORECASE)
+REGROUPES = {
+    "CPMD": ("Chef(fe) de projet marketing digital", "Marketing", True),
+}
+# Codes ROME encore interrogés chaque jour (leurs offres de chef de projet en viennent),
+# mais qui ne sont plus un métier du site.
+MASQUES = {"M1718"}
+
+
+def chef_projet_marketing_digital(intitule):
+    t = intitule or ""
+    return bool(CPMD_CHEF.search(t) and CPMD_THEME.search(t) and not CPMD_EXCLU.search(t))
+
+
+def metier_du_site(rome, intitule):
+    """Le métier sous lequel l'offre apparaît sur le site, ou None si elle n'y apparaît pas."""
+    if rome not in METIERS:
+        return None  # code suivi autrefois (les premières extractions en couvraient 23)
+    if chef_projet_marketing_digital(intitule):
+        return "CPMD"
+    if rome in MASQUES or not garde(rome, intitule):
+        return None
+    return rome
+
+
+def metiers_du_site():
+    """{code: (libellé, groupe, coché)} dans l'ordre d'affichage : CPMD prend la place de M1718."""
+    sortie = {}
+    for code, valeur in METIERS.items():
+        if code == "M1718":
+            sortie.update(REGROUPES)
+        if code not in MASQUES:
+            sortie[code] = valeur
+    return sortie
+
 TOKEN_URL = "https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=/partenaire"
 SEARCH_URL = "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search"
 

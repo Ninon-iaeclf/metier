@@ -29,7 +29,7 @@ import requests
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "scripts"))
-from extraire import FILTRES_INTITULE, METIERS, garde  # noqa: E402  (la liste des métiers vit dans un seul fichier)
+from extraire import METIERS, metier_du_site, metiers_du_site  # noqa: E402  (les métiers vivent dans un seul fichier)
 
 # Les outils et compétences que l'on cherche dans les annonces : c'est VOTRE grille, adaptez-la.
 # Chaque entrée : libellé affiché -> variantes cherchées (mot entier, insensible à la casse).
@@ -302,7 +302,8 @@ def main():
         if not v:
             continue
         o = v["offre"]
-        if not garde(rome, o.get("intitule")):
+        code = metier_du_site(rome, o.get("intitule"))
+        if code is None:
             continue
         lieu = o.get("lieuTravail") or {}
         texte = (o.get("intitule") or "") + " " + (o.get("description") or "")
@@ -311,7 +312,7 @@ def main():
         lat, lon, precision = geo.position(lieu)
         offres.append({
             "id": oid,
-            "rome": rome,
+            "rome": code,
             "intitule": o.get("intitule"),
             "entreprise": (o.get("entreprise") or {}).get("nom"),
             "lieu": lieu.get("libelle"),
@@ -345,25 +346,27 @@ def main():
     with (RACINE / "data" / "serie.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             serie[r["date"]][r["rome"]] = int(r["total"])
-    # Codes filtrés : l'API compte tout le code ROME. On recompte, jour par jour, les seules
-    # offres actives (data/actives/<date>.csv) dont l'intitulé passe le filtre.
+    # La série suit les métiers du site, pas les codes ROME : on la recompte jour par jour à partir
+    # des offres actives (data/actives/<date>.csv) et de leur intitulé.
     for f in jours:
         if f.stem not in serie:
             continue
+        comptes = defaultdict(int)
         with f.open(encoding="utf-8") as fh:
-            du_jour = list(csv.DictReader(fh))
-        for rome in FILTRES_INTITULE:
-            if rome in serie[f.stem]:
-                serie[f.stem][rome] = sum(1 for r in du_jour
-                                          if r["rome"] == rome and garde(rome, intitules.get(r["id"])))
+            for r in csv.DictReader(fh):
+                code = metier_du_site(r["rome"], intitules.get(r["id"]))
+                if code:
+                    comptes[code] += 1
+        serie[f.stem] = dict(comptes)
 
     resume = {
         "date": jour,
         "source": "France Travail — API Offres d'emploi v2",
         "requete": "une requête codeROME par métier, France entière",
         "metiers": [{"code": c, "libelle": l, "groupe": g, "coche": k,
+                     "etiquette": c if c in METIERS else "par intitulé",
                      "actives": sum(1 for o in offres if o["rome"] == c)}
-                    for c, (l, g, k) in METIERS.items()],
+                    for c, (l, g, k) in metiers_du_site().items()],
         "outils": list(OUTILS),
         "contrats": {c: contrat_libelle(c)
                      for c in sorted({o["contrat"] for o in offres if o["contrat"]})},
