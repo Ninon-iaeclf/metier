@@ -1,0 +1,42 @@
+# Rattrapage : récupère, dans le dépôt d'origine VincentFavarin/metier (public), les jours où notre
+# veille n'a pas tourné, pour nos seuls codes ROME (voir scripts/rattrapage.py), puis refait le
+# résumé. À lancer à la main (Actions -> rattrapage -> Run workflow) ; relancer ne change rien.
+name: rattrapage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donnees              # une seule Action à la fois écrit dans data/
+  cancel-in-progress: false
+
+jobs:
+  rattraper:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Récupérer les jours manquants dans le dépôt d'origine
+        run: |
+          git clone --depth 1 https://github.com/VincentFavarin/metier.git "$RUNNER_TEMP/source"
+          python scripts/rattrapage.py "$RUNNER_TEMP/source"
+          python scripts/resumer.py
+          python scripts/resumer_canaux.py
+
+      - name: Enregistrer (commit + push)
+        run: |
+          git config user.name "veille-bot"
+          git config user.email "actions@github.com"
+          git add data
+          git commit -m "rattrapage : jours manquants repris de VincentFavarin/metier" || echo "rien de nouveau"
+          git pull --rebase
+          git push
