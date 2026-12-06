@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-05",
+ "maj": "2026-12-06",
  "metiers": [
   {
    "code": "CPMD",
@@ -38,80 +38,80 @@
   {
    "code": "france-travail",
    "libelle": "France Travail",
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "source": "France Travail — API Offres d'emploi v2",
    "requete": "une requête codeROME par métier, France entière",
-   "n": 1001,
-   "postes": 1018,
+   "n": 1011,
+   "postes": 1028,
    "par_metier": {
-    "M1430": 315,
-    "M1620": 120,
-    "CPMD": 27,
+    "M1430": 318,
+    "M1620": 122,
+    "CPMD": 30,
     "M1703": 20,
-    "M1705": 192,
-    "M1706": 98,
+    "M1705": 194,
+    "M1706": 100,
     "M1711": 30,
-    "M1716": 199
+    "M1716": 197
    },
-   "alternance": 112,
+   "alternance": 114,
    "par_metier_alternance": {
-    "M1430": 11,
+    "M1430": 12,
     "M1620": 35,
     "CPMD": 7,
     "M1703": 1,
-    "M1705": 26,
-    "M1706": 2,
+    "M1705": 27,
+    "M1706": 3,
     "M1711": 2,
-    "M1716": 28
+    "M1716": 27
    },
    "contrats": {
-    "CDI": 587,
+    "CDI": 591,
     "Indépendant": 143,
-    "Alternance": 112,
-    "Intérim": 95,
-    "CDD": 63,
+    "Alternance": 114,
+    "Intérim": 97,
+    "CDD": 65,
     "Autre": 1
    },
    "diplome": {
-    "inconnu": 959,
+    "inconnu": 969,
     "7": 16,
     "6": 15,
     "5": 10,
     "4": 1
    },
    "sources": {
-    "France Travail": 1001
+    "France Travail": 1011
    },
    "departements": {
-    "75": 131,
-    "92": 64,
-    "69": 48,
+    "75": 136,
+    "92": 65,
+    "69": 50,
     "inconnu": 33,
-    "44": 30,
+    "44": 31,
     "59": 29,
     "94": 28,
     "13": 27,
-    "33": 24,
+    "33": 25,
     "31": 23,
     "91": 23,
-    "76": 20,
+    "76": 21,
     "06": 19,
-    "78": 19,
     "93": 18,
     "83": 18,
     "77": 17,
     "67": 17,
+    "78": 17,
     "97": 16,
-    "62": 16,
     "34": 15,
     "35": 15,
+    "62": 15,
     "14": 14,
     "29": 12,
     "38": 12,
     "74": 12,
     "56": 11,
+    "79": 10,
     "73": 9,
-    "79": 9,
     "68": 9,
     "49": 9,
     "11": 9,
@@ -119,11 +119,11 @@
     "01": 8,
     "63": 7,
     "30": 7,
+    "95": 7,
     "64": 7,
     "50": 7,
     "84": 7,
     "85": 7,
-    "95": 6,
     "72": 6,
     "02": 6,
     "53": 6,
@@ -180,20 +180,20 @@
    },
    "zones": {
     "Puy-de-Dôme": 7,
-    "Auvergne-Rhône-Alpes": 116,
-    "Île-de-France": 306
+    "Auvergne-Rhône-Alpes": 118,
+    "Île-de-France": 311
    },
    "fraicheur": {
-    "7 à 30 jours": 611,
-    "moins de 7 jours": 221,
-    "1 à 3 mois": 139,
+    "7 à 30 jours": 594,
+    "moins de 7 jours": 235,
+    "1 à 3 mois": 152,
     "plus de 3 mois": 30
    },
    "teletravail": {
-    "non précisé": 936,
+    "non précisé": 946,
     "mentionné": 65
    },
-   "salaire_affiche": 247
+   "salaire_affiche": 251
   },
   {
    "code": "lba",
@@ -660,6 +660,11 @@
    "date": "2026-12-05",
    "canal": "france-travail",
    "offres": 1001
+  },
+  {
+   "date": "2026-12-06",
+   "canal": "france-travail",
+   "offres": 1011
   },
   {
    "date": "2026-09-29",
