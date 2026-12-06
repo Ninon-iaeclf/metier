@@ -1,94 +1,96 @@
 {
  "code": "lba",
  "libelle": "La bonne alternance",
- "date": "2026-11-26",
+ "date": "2026-12-06",
  "source": "API La bonne alternance (api.apprentissage.beta.gouv.fr) — /job/v1/search",
  "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
  "appels": 8,
  "tronques": [],
- "n": 46,
- "postes": 56,
+ "n": 49,
+ "postes": 59,
  "par_metier": {
   "CPMD": 0,
-  "M1716": 7,
-  "M1705": 12,
+  "M1716": 6,
+  "M1705": 13,
   "M1703": 1,
-  "M1620": 12,
+  "M1620": 10,
   "M1706": 1,
-  "M1430": 6,
-  "M1711": 7
+  "M1430": 9,
+  "M1711": 9
  },
  "contrats": {
-  "Apprentissage ou professionnalisation": 30,
-  "Apprentissage": 15,
-  "Professionnalisation": 1
+  "Apprentissage ou professionnalisation": 29,
+  "Apprentissage": 20
  },
  "diplome": {
-  "6": 17,
-  "inconnu": 12,
-  "7": 11,
-  "5": 5,
-  "3": 1
+  "inconnu": 17,
+  "6": 16,
+  "7": 7,
+  "5": 7,
+  "3": 2
  },
  "sources": {
-  "Hellowork": 27,
-  "France Travail": 10,
-  "offres_emploi_lba": 8,
+  "Hellowork": 26,
+  "France Travail": 13,
+  "offres_emploi_lba": 9,
   "Meteojob": 1
  },
  "departements": {
   "75": 10,
-  "92": 5,
+  "92": 6,
   "78": 4,
-  "91": 3,
-  "69": 3,
-  "13": 2,
+  "91": 2,
   "59": 2,
-  "49": 2,
+  "68": 2,
   "31": 2,
+  "51": 2,
+  "49": 2,
+  "972": 2,
+  "974": 2,
   "74": 2,
-  "01": 2,
-  "94": 2,
+  "13": 1,
   "43": 1,
-  "76": 1,
   "44": 1,
-  "972": 1,
+  "33": 1,
+  "95": 1,
   "83": 1,
   "45": 1,
-  "93": 1
+  "62": 1,
+  "94": 1,
+  "01": 1,
+  "54": 1
  },
  "zones": {
   "Puy-de-Dôme": 0,
-  "Auvergne-Rhône-Alpes": 8,
-  "Île-de-France": 25
+  "Auvergne-Rhône-Alpes": 4,
+  "Île-de-France": 24
  },
  "fraicheur": {
-  "7 à 30 jours": 31,
-  "moins de 7 jours": 11,
-  "1 à 3 mois": 4
+  "7 à 30 jours": 30,
+  "moins de 7 jours": 13,
+  "1 à 3 mois": 6
  },
  "teletravail": {
-  "non précisé": 32,
-  "onsite": 10,
+  "non précisé": 36,
+  "onsite": 9,
   "hybrid": 4
  },
  "taille": {
-  "non précisée": 11,
+  "non précisée": 15,
+  "100 à 199 salariés": 5,
   "Non diffusé": 4,
-  "2 000 à 4 999 salariés": 4,
-  "20 à 49 salariés": 4,
+  "50 à 99 salariés": 4,
   "500 à 999 salariés": 4,
-  "100 à 199 salariés": 4,
-  "1 ou 2 salariés": 3,
-  "10 à 19 salariés": 2,
-  "50 à 99 salariés": 2,
-  "10 000 salariés et plus": 2,
-  "250 à 499 salariés": 2,
-  "6 à 9 salariés": 1,
+  "2 000 à 4 999 salariés": 3,
+  "20 à 49 salariés": 3,
+  "10 000 salariés et plus": 3,
+  "6 à 9 salariés": 2,
+  "3 à 5 salariés": 2,
+  "10 à 19 salariés": 1,
   "5 000 à 9 999 salariés": 1,
-  "200 à 249 salariés": 1,
-  "1 000 à 1 999 salariés": 1
+  "1 ou 2 salariés": 1,
+  "200 à 249 salariés": 1
  },
- "venues_de_france_travail": 10,
- "retrouvees_dans_france_travail": 10
+ "venues_de_france_travail": 13,
+ "retrouvees_dans_france_travail": 13
 }
