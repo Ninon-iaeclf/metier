@@ -197,45 +197,47 @@
   {
    "code": "lba",
    "libelle": "La bonne alternance",
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "source": "API La bonne alternance (api.apprentissage.beta.gouv.fr) — /job/v1/search",
    "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
    "appels": 8,
    "tronques": [],
-   "n": 49,
-   "postes": 59,
+   "n": 54,
+   "postes": 64,
    "par_metier": {
-    "CPMD": 0,
-    "M1716": 6,
+    "CPMD": 1,
+    "M1716": 7,
     "M1705": 13,
     "M1703": 1,
-    "M1620": 10,
+    "M1620": 12,
     "M1706": 1,
     "M1430": 9,
-    "M1711": 9
+    "M1711": 10
    },
    "contrats": {
-    "Apprentissage ou professionnalisation": 29,
-    "Apprentissage": 20
+    "Apprentissage ou professionnalisation": 33,
+    "Apprentissage": 20,
+    "Professionnalisation": 1
    },
    "diplome": {
-    "inconnu": 17,
-    "6": 16,
-    "7": 7,
+    "6": 19,
+    "inconnu": 18,
+    "7": 8,
     "5": 7,
     "3": 2
    },
    "sources": {
-    "Hellowork": 26,
-    "France Travail": 13,
+    "Hellowork": 30,
+    "France Travail": 14,
     "offres_emploi_lba": 9,
     "Meteojob": 1
    },
    "departements": {
     "75": 10,
-    "92": 6,
+    "92": 8,
     "78": 4,
-    "91": 2,
+    "91": 3,
+    "94": 3,
     "59": 2,
     "68": 2,
     "31": 2,
@@ -252,34 +254,33 @@
     "83": 1,
     "45": 1,
     "62": 1,
-    "94": 1,
     "01": 1,
     "54": 1
    },
    "zones": {
     "Puy-de-Dôme": 0,
     "Auvergne-Rhône-Alpes": 4,
-    "Île-de-France": 24
+    "Île-de-France": 29
    },
    "fraicheur": {
-    "7 à 30 jours": 30,
+    "7 à 30 jours": 34,
     "moins de 7 jours": 13,
-    "1 à 3 mois": 6
+    "1 à 3 mois": 7
    },
    "teletravail": {
-    "non précisé": 36,
+    "non précisé": 41,
     "onsite": 9,
     "hybrid": 4
    },
    "taille": {
-    "non précisée": 15,
+    "non précisée": 16,
+    "2 000 à 4 999 salariés": 5,
+    "10 000 salariés et plus": 5,
     "100 à 199 salariés": 5,
     "Non diffusé": 4,
     "50 à 99 salariés": 4,
     "500 à 999 salariés": 4,
-    "2 000 à 4 999 salariés": 3,
     "20 à 49 salariés": 3,
-    "10 000 salariés et plus": 3,
     "6 à 9 salariés": 2,
     "3 à 5 salariés": 2,
     "10 à 19 salariés": 1,
@@ -287,7 +288,7 @@
     "1 ou 2 salariés": 1,
     "200 à 249 salariés": 1
    },
-   "venues_de_france_travail": 13,
+   "venues_de_france_travail": 14,
    "retrouvees_dans_france_travail": 13
   }
  ],
@@ -811,6 +812,11 @@
    "date": "2026-12-07",
    "canal": "lba",
    "offres": 49
+  },
+  {
+   "date": "2026-12-08",
+   "canal": "lba",
+   "offres": 54
   }
  ]
 }
