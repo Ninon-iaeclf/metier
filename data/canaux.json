@@ -200,13 +200,13 @@
   {
    "code": "lba",
    "libelle": "La bonne alternance",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "API La bonne alternance (api.apprentissage.beta.gouv.fr) — /job/v1/search",
    "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
    "appels": 8,
    "tronques": [],
-   "n": 46,
-   "postes": 56,
+   "n": 45,
+   "postes": 55,
    "par_metier": {
     "CPMD": 1,
     "M1716": 6,
@@ -215,21 +215,21 @@
     "M1620": 9,
     "M1706": 1,
     "M1430": 6,
-    "M1711": 8
+    "M1711": 7
    },
    "contrats": {
-    "Apprentissage ou professionnalisation": 29,
+    "Apprentissage ou professionnalisation": 28,
     "Apprentissage": 17
    },
    "diplome": {
     "inconnu": 16,
     "6": 15,
-    "7": 6,
     "5": 6,
+    "7": 5,
     "3": 3
    },
    "sources": {
-    "Hellowork": 26,
+    "Hellowork": 25,
     "France Travail": 13,
     "offres_emploi_lba": 6,
     "Meteojob": 1
@@ -238,7 +238,7 @@
     "75": 8,
     "92": 4,
     "78": 4,
-    "91": 3,
+    "91": 2,
     "59": 2,
     "68": 2,
     "49": 2,
@@ -261,23 +261,23 @@
    "zones": {
     "Puy-de-Dôme": 0,
     "Auvergne-Rhône-Alpes": 4,
-    "Île-de-France": 22
+    "Île-de-France": 21
    },
    "fraicheur": {
-    "7 à 30 jours": 29,
-    "1 à 3 mois": 9,
+    "7 à 30 jours": 27,
+    "1 à 3 mois": 10,
     "moins de 7 jours": 8
    },
    "teletravail": {
-    "non précisé": 34,
+    "non précisé": 33,
     "onsite": 9,
     "hybrid": 3
    },
    "taille": {
     "non précisée": 13,
     "100 à 199 salariés": 5,
-    "10 000 salariés et plus": 5,
     "2 000 à 4 999 salariés": 4,
+    "10 000 salariés et plus": 4,
     "Non diffusé": 3,
     "50 à 99 salariés": 3,
     "3 à 5 salariés": 3,
@@ -290,7 +290,7 @@
     "200 à 249 salariés": 1
    },
    "venues_de_france_travail": 13,
-   "retrouvees_dans_france_travail": 12
+   "retrouvees_dans_france_travail": 13
   }
  ],
  "serie": [
@@ -863,6 +863,11 @@
    "date": "2026-12-12",
    "canal": "lba",
    "offres": 46
+  },
+  {
+   "date": "2026-12-13",
+   "canal": "lba",
+   "offres": 45
   }
  ]
 }
