@@ -173,9 +173,14 @@
      "pct": 93.5
     }
    },
-   "test": "khi-deux",
-   "stat": 6.25,
-   "p": 0.0124496009331493,
+   "test": "chi²",
+   "stat": 7.45,
+   "p": 0.006346862022502334,
+   "effet_nom": "V de Cramer",
+   "effet": 0.22,
+   "effet_niveau": "petit",
+   "puissance": 0.96,
+   "condition": true,
    "significatif": true,
    "plus_haut": "M1703",
    "sens_attendu": true
@@ -203,12 +208,14 @@
    "test": "test t de Welch",
    "stat": -0.72,
    "p": 0.47365819469071013,
-   "controle": "Mann-Whitney",
-   "p_controle": 0.8653725807478686,
+   "effet_nom": "d de Cohen",
+   "effet": 0.18,
+   "effet_niveau": "négligeable",
+   "puissance": 0.46,
+   "levene_p": 0.12857149315969513,
    "significatif": false,
    "plus_haut": "M1703",
-   "sens_attendu": true,
-   "accord": true
+   "sens_attendu": true
   },
   {
    "cle": "exp_ans",
@@ -233,12 +240,14 @@
    "test": "test t de Welch",
    "stat": -2.71,
    "p": 0.00763101181373338,
-   "controle": "Mann-Whitney",
-   "p_controle": 0.011001062882089043,
+   "effet_nom": "d de Cohen",
+   "effet": 0.44,
+   "effet_niveau": "petit",
+   "puissance": 0.86,
+   "levene_p": 0.08832437422094895,
    "significatif": true,
    "plus_haut": "M1703",
-   "sens_attendu": true,
-   "accord": true
+   "sens_attendu": true
   },
   {
    "cle": "debutant",
@@ -259,10 +268,15 @@
      "pct": 15.6
     }
    },
-   "test": "khi-deux",
-   "stat": 3.53,
-   "p": 0.06041927502829797,
-   "significatif": false,
+   "test": "chi²",
+   "stat": 4.28,
+   "p": 0.03846811598313043,
+   "effet_nom": "V de Cramer",
+   "effet": 0.17,
+   "effet_niveau": "petit",
+   "puissance": 0.96,
+   "condition": true,
+   "significatif": true,
    "plus_haut": "CPMD",
    "sens_attendu": true
   },
@@ -285,9 +299,14 @@
      "pct": 22.1
     }
    },
-   "test": "khi-deux",
-   "stat": 10.88,
-   "p": 0.0009738011003109474,
+   "test": "chi²",
+   "stat": 12.01,
+   "p": 0.0005285257539015877,
+   "effet_nom": "V de Cramer",
+   "effet": 0.28,
+   "effet_niveau": "petit",
+   "puissance": 0.96,
+   "condition": true,
    "significatif": true,
    "plus_haut": "CPMD",
    "sens_attendu": true
@@ -311,9 +330,14 @@
      "pct": 49.4
     }
    },
-   "test": "khi-deux",
-   "stat": 12.95,
-   "p": 0.0003194376607489328,
+   "test": "chi²",
+   "stat": 14.19,
+   "p": 0.00016483186551529162,
+   "effet_nom": "V de Cramer",
+   "effet": 0.3,
+   "effet_niveau": "moyen",
+   "puissance": 0.96,
+   "condition": true,
    "significatif": true,
    "plus_haut": "M1703",
    "sens_attendu": true
