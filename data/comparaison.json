@@ -231,7 +231,7 @@
   {
    "cle": "cdi",
    "titre": "La stabilité du contrat",
-   "question": "Les chefs de produit ont-ils plus souvent un CDI ?",
+   "question": "Quel métier est le plus souvent proposé en CDI ?",
    "mesure": "part de CDI parmi les offres en CDI ou CDD",
    "attendu": "M1703",
    "type": "part",
@@ -260,33 +260,37 @@
    "sens_attendu": true
   },
   {
-   "cle": "salaire",
-   "titre": "Le salaire",
-   "question": "Les chefs de produit sont-ils mieux payés ?",
-   "mesure": "salaire annuel brut, milieu de la fourchette, quand l'offre en affiche un",
+   "cle": "salaire_cdi",
+   "titre": "Le salaire en CDI",
+   "question": "Lequel des deux métiers paie le mieux ?",
+   "mesure": "salaire annuel brut des offres en CDI, milieu de la fourchette, quand l'offre en affiche un",
    "attendu": "M1703",
    "type": "quantite",
    "unite": "€",
    "valeurs": {
     "CPMD": {
-     "n": 22,
-     "moyenne": 41227.3,
-     "mediane": 41750.0
+     "n": 17,
+     "moyenne": 42764.7,
+     "mediane": 42000.0
     },
     "M1703": {
-     "n": 40,
-     "moyenne": 42935.0,
+     "n": 37,
+     "moyenne": 43105.4,
      "mediane": 42500.0
     }
    },
    "test": "test t de Welch",
-   "stat": -0.72,
-   "p": 0.47365819469071013,
+   "stat": -0.14,
+   "p": 0.8865430915107655,
    "effet_nom": "d de Cohen",
-   "effet": 0.18,
+   "effet": 0.04,
    "effet_niveau": "négligeable",
-   "puissance": 0.46,
-   "levene_p": 0.12857149315969513,
+   "puissance": 0.39,
+   "levene_p": 0.03548106371837663,
+   "salaires_cdd": {
+    "CPMD": 5,
+    "M1703": 3
+   },
    "significatif": false,
    "plus_haut": "M1703",
    "sens_attendu": true
@@ -294,7 +298,7 @@
   {
    "cle": "exp_ans",
    "titre": "L'expérience demandée",
-   "question": "Demande-t-on plus d'expérience aux chefs de produit ?",
+   "question": "Lequel des deux métiers demande le plus d'expérience ?",
    "mesure": "années d'expérience demandées (0 = débutant accepté)",
    "attendu": "M1703",
    "type": "quantite",
@@ -326,7 +330,7 @@
   {
    "cle": "debutant",
    "titre": "La porte d'entrée",
-   "question": "Les offres de chef de projet acceptent-elles plus souvent un débutant ?",
+   "question": "Lequel des deux métiers accepte le plus de débutants ?",
    "mesure": "part des offres qui acceptent un débutant",
    "attendu": "CPMD",
    "type": "part",
@@ -357,7 +361,7 @@
   {
    "cle": "digital",
    "titre": "Les outils digitaux",
-   "question": "Les chefs de projet doivent-ils plus souvent maîtriser des outils digitaux ?",
+   "question": "Lequel des deux métiers demande le plus la maîtrise des outils digitaux ?",
    "mesure": "part des offres qui citent au moins un outil digital (SEO, SEA / Google Ads, Meta Ads, Google Analytics, HubSpot, Emailing, Réseaux sociaux, Marketing automation, Shopify / e-commerce)",
    "attendu": "CPMD",
    "type": "part",
@@ -386,71 +390,9 @@
    "sens_attendu": true
   },
   {
-   "cle": "idf",
-   "titre": "La localisation",
-   "question": "Les postes de chef de projet sont-ils plus souvent en Île-de-France ?",
-   "mesure": "part des offres situées en Île-de-France",
-   "attendu": "CPMD",
-   "type": "part",
-   "valeurs": {
-    "CPMD": {
-     "n": 78,
-     "oui": 45,
-     "pct": 57.7
-    },
-    "M1703": {
-     "n": 77,
-     "oui": 27,
-     "pct": 35.1
-    }
-   },
-   "test": "chi²",
-   "stat": 7.98,
-   "p": 0.004740658954844066,
-   "effet_nom": "V de Cramer",
-   "effet": 0.23,
-   "effet_niveau": "petit",
-   "puissance": 0.96,
-   "condition": true,
-   "significatif": true,
-   "plus_haut": "CPMD",
-   "sens_attendu": true
-  },
-  {
-   "cle": "intermediaire",
-   "titre": "Qui publie l'offre",
-   "question": "Les offres de chef de produit passent-elles plus souvent par un cabinet de recrutement ou une agence d'intérim ?",
-   "mesure": "part des offres publiées par un intermédiaire (intérim, cabinet de recrutement), parmi celles dont on connaît l'émetteur",
-   "attendu": "M1703",
-   "type": "part",
-   "valeurs": {
-    "CPMD": {
-     "n": 49,
-     "oui": 10,
-     "pct": 20.4
-    },
-    "M1703": {
-     "n": 54,
-     "oui": 31,
-     "pct": 57.4
-    }
-   },
-   "test": "chi²",
-   "stat": 14.68,
-   "p": 0.00012759395098697448,
-   "effet_nom": "V de Cramer",
-   "effet": 0.38,
-   "effet_niveau": "moyen",
-   "puissance": 0.86,
-   "condition": true,
-   "significatif": true,
-   "plus_haut": "M1703",
-   "sens_attendu": true
-  },
-  {
    "cle": "anglais",
    "titre": "L'anglais",
-   "question": "L'anglais est-il plus souvent demandé aux chefs de produit ?",
+   "question": "Quel métier demande le plus souvent la maîtrise de l'anglais ?",
    "mesure": "part des offres qui citent l'anglais",
    "attendu": "M1703",
    "type": "part",
