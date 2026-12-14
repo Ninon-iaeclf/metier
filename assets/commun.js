@@ -223,6 +223,7 @@ const PAGES = [
   ["recruteurs.html", "Qui recrute"],
   ["mouvement.html", "Le marché bouge"],
   ["canaux.html", "Par canal"],
+  ["comparaison.html", "Projet ou produit ?"],
 ];
 // Chemins relatifs partout : le site vit dans un sous-dossier (/metier/) sur GitHub Pages.
 const PAGE_ICI = (location.pathname.split("/").pop() || "index.html");
