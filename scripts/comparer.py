@@ -20,6 +20,7 @@ bilatéraux, chacun avec sa taille d'effet (seuils de Cohen, 1988) et sa puissan
   - puissance : probabilité de détecter un effet moyen (V = 0,3 ou d = 0,5) avec ces effectifs.
 """
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -39,9 +40,76 @@ SEUIL = 0.05
 SALAIRE_PLANCHER = 15000
 DERNIER_JOUR = ""          # dernier jour de collecte lu dans data/brut
 IDF = {"75", "77", "78", "91", "92", "93", "94", "95"}
+REGIONS = {
+    "Île-de-France": "75 77 78 91 92 93 94 95",
+    "Auvergne-Rhône-Alpes": "01 03 07 15 26 38 42 43 63 69 73 74",
+    "Hauts-de-France": "02 59 60 62 80",
+    "Provence-Alpes-Côte d'Azur": "04 05 06 13 83 84",
+    "Occitanie": "09 11 12 30 31 32 34 46 48 65 66 81 82",
+    "Nouvelle-Aquitaine": "16 17 19 23 24 33 40 47 64 79 86 87",
+    "Grand Est": "08 10 51 52 54 55 57 67 68 88",
+    "Pays de la Loire": "44 49 53 72 85",
+    "Bretagne": "22 29 35 56",
+    "Normandie": "14 27 50 61 76",
+    "Centre-Val de Loire": "18 28 36 37 41 45",
+    "Bourgogne-Franche-Comté": "21 25 39 58 70 71 89 90",
+    "Corse": "2A 2B 20",
+    "Outre-mer": "97 971 972 973 974 976",
+}
+REGION_DU_DEP = {d: r for r, deps in REGIONS.items() for d in deps.split()}
+# Qui publie l'offre : un intermédiaire (intérim, cabinet de recrutement) ou l'employeur lui-même ?
+# Repéré par le code NAF 78 (agences de placement et de travail temporaire) ou par le nom.
+INTERMEDIAIRE = re.compile(r"\b(rh|int[ée]rim|recrutement|recruitment|talents?)\b|michael page|page personnel|randstad"
+                           r"|manpower|adecco|robert (walters|half)|\blhh\b|harry hope|brain power|synergie|gi group"
+                           r"|fed business|nonstop consulting|expectra|\bhays\b|talentplug", re.I)
+# Noms qui sont une plateforme de diffusion, pas l'employeur : on ne sait pas qui recrute.
+PLATEFORMES = re.compile(r"^(boond|talentplug demo company|collective\.work)$", re.I)
+TAILLES = [("Moins de 50 salariés", 0, 49), ("50 à 249 salariés", 50, 249), ("250 salariés et plus", 250, 10 ** 9)]
+# Grands secteurs, d'après les deux premiers chiffres du code NAF.
+SECTEURS = [("Industrie", 10, 33), ("Commerce", 45, 47), ("Information, communication, informatique", 58, 63),
+            ("Banque, assurance, immobilier", 64, 68), ("Intérim et placement", 78, 78),
+            ("Conseil et services aux entreprises", 69, 82), ("Public, enseignement, associations", 84, 99)]
 # Les outils « marketing digital » de la grille de resumer.py : une offre en cite au moins un ?
 DIGITAL = ["SEO", "SEA / Google Ads", "Meta Ads", "Google Analytics", "HubSpot", "Emailing",
            "Réseaux sociaux", "Marketing automation", "Shopify / e-commerce"]
+
+
+def employeur(o):
+    """'intermediaire' | 'direct' | 'inconnu' (offre anonyme ou publiée par une plateforme)."""
+    nom = ((o.get("entreprise") or {}).get("nom") or "").strip()
+    if (o.get("codeNAF") or "").startswith("78") or (nom and INTERMEDIAIRE.search(nom)):
+        return "intermediaire"
+    if not nom or PLATEFORMES.match(nom):
+        return "inconnu"
+    return "direct"
+
+
+def taille(o):
+    """'250 à 499 salariés' -> '250 salariés et plus' ; None si l'offre ne le dit pas."""
+    m = re.match(r"(\d+)", o.get("trancheEffectifEtab") or "")
+    if not m:
+        return None
+    n = int(m.group(1))
+    return next(lib for lib, a, b in TAILLES if a <= n <= b)
+
+
+def secteur(o):
+    m = re.match(r"(\d\d)", o.get("codeNAF") or "")
+    if not m:
+        return None
+    n = int(m.group(1))
+    return next((lib for lib, a, b in SECTEURS if a <= n <= b), "Autres secteurs")
+
+
+def region(o):
+    lieu = o.get("lieuTravail") or {}
+    dep = departement(lieu)
+    if dep in REGION_DU_DEP:
+        return REGION_DU_DEP[dep]
+    lib = (lieu.get("libelle") or "").lower()
+    if "le-de-france" in lib:
+        return "Île-de-France"
+    return "Non précisé"
 
 
 def offres_du_perimetre():
@@ -79,7 +147,11 @@ def offres_du_perimetre():
             "digital": any(x in outils for x in DIGITAL),
             "anglais": "Anglais" in outils,
             "teletravail": "télétravail" in t,
-            "idf": departement(o.get("lieuTravail") or {}) in IDF,
+            "idf": region(o) == "Île-de-France",
+            "region": region(o),
+            "employeur": employeur(o),
+            "taille": taille(o),
+            "secteur": secteur(o),
         })
     return offres
 
@@ -170,6 +242,18 @@ def main():
                "part des offres qui acceptent un débutant", A)
     ajout_part("digital", "Les outils digitaux", "Les chefs de projet doivent-ils plus souvent maîtriser des outils digitaux ?",
                "part des offres qui citent au moins un outil digital (" + ", ".join(DIGITAL) + ")", A)
+    ajout_part("idf", "La localisation", "Les postes de chef de projet sont-ils plus souvent en Île-de-France ?",
+               "part des offres situées en Île-de-France", A)
+    connus = {c: [o for o in par[c] if o["employeur"] != "inconnu"] for c in (A, B)}
+    res = test_part(*(x for c in (A, B) for x in (sum(o["employeur"] == "intermediaire" for o in connus[c]), len(connus[c]))))
+    tests.append({"cle": "intermediaire", "titre": "Qui publie l'offre",
+                  "question": "Les offres de chef de produit passent-elles plus souvent par un cabinet de recrutement ou une agence d'intérim ?",
+                  "mesure": "part des offres publiées par un intermédiaire (intérim, cabinet de recrutement), parmi celles dont on connaît l'émetteur",
+                  "attendu": B, "type": "part",
+                  "valeurs": {c: {"n": len(connus[c]), "oui": sum(o["employeur"] == "intermediaire" for o in connus[c]),
+                                  "pct": round(100 * sum(o["employeur"] == "intermediaire" for o in connus[c]) / len(connus[c]), 1) if connus[c] else 0}
+                              for c in (A, B)},
+                  **res})
     ajout_part("anglais", "L'anglais", "L'anglais est-il plus souvent demandé aux chefs de produit ?",
                "part des offres qui citent l'anglais", B)
 
@@ -201,6 +285,10 @@ def main():
                         "experience": dict(sorted(Counter(min(int(o["exp_ans"]), 6) for o in par[c] if o["exp_ans"] is not None).items())),
                         } for c in (A, B)},
         "codes": [A, B],
+        "regions": {c: dict(Counter(o["region"] for o in par[c]).most_common()) for c in (A, B)},
+        "employeurs": {c: dict(Counter(o["employeur"] for o in par[c])) for c in (A, B)},
+        "tailles": {c: {lib: sum(1 for o in par[c] if o["taille"] == lib) for lib, _, _ in TAILLES} | {"Non précisé": sum(1 for o in par[c] if o["taille"] is None)} for c in (A, B)},
+        "secteurs": {c: dict(Counter(o["secteur"] or "Non précisé" for o in par[c]).most_common()) for c in (A, B)},
         "outils": outils,
         "tests": tests,
     }
