@@ -9,11 +9,15 @@ Les deux métiers : chef(fe) de projet marketing digital (CPMD) et chef(fe) de p
 (l'alternance, l'intérim et les indépendants sont écartés). Pour chaque offre, on garde sa
 dernière version connue dans data/brut.
 
-Les tests (seuil 5 %, bilatéraux) :
-  - une part (CDI, débutant accepté, outil cité) -> khi-deux, ou test exact de Fisher dès qu'un
-    effectif attendu est inférieur à 5 ;
-  - une quantité (salaire, années d'expérience) -> test t de Welch, contrôlé par Mann-Whitney
-    (les salaires et les années sont asymétriques : si les deux tests divergent, on le dit).
+Les tests sont ceux du cours d'analyse de données (https://data.iae-mod.fr, CM 2), seuil 5 %,
+bilatéraux, chacun avec sa taille d'effet (seuils de Cohen, 1988) et sa puissance :
+  - une part (CDI, débutant accepté, outil cité) : deux qualitatives -> chi² sur le tableau 2 x 2,
+    calculé comme à la main (sans correction de Yates), taille d'effet : V de Cramer. Le cours
+    demande au moins 5 effectifs théoriques par case : si ce n'est pas le cas, on le signale ;
+  - une quantité (salaire, années d'expérience) : deux groupes x une quantitative -> test t de
+    Welch (le test de Levene dit si les étalements diffèrent ; Welch reste juste dans les deux cas),
+    taille d'effet : d de Cohen ;
+  - puissance : probabilité de détecter un effet moyen (V = 0,3 ou d = 0,5) avec ces effectifs.
 """
 import json
 import sys
@@ -80,25 +84,48 @@ def offres_du_perimetre():
     return offres
 
 
+def niveau_effet(x, seuils):
+    """Lecture d'une taille d'effet avec les seuils de Cohen (petit, moyen, fort)."""
+    x = abs(x)
+    return "fort" if x >= seuils[2] else "moyen" if x >= seuils[1] else "petit" if x >= seuils[0] else "négligeable"
+
+
 def test_part(oui_a, n_a, oui_b, n_b):
-    """2 x 2 : khi-deux (avec correction de Yates), ou Fisher si un effectif attendu est < 5."""
+    """2 x 2 : chi² sans correction de Yates (le calcul à la main du cours) + V de Cramer."""
     table = [[oui_a, n_a - oui_a], [oui_b, n_b - oui_b]]
     if min(oui_a + oui_b, n_a + n_b - oui_a - oui_b) == 0:
         return {"test": "aucun (tout le monde pareil)", "p": 1.0}
-    chi2, p, _, attendus = stats.chi2_contingency(table)
-    if attendus.min() < 5:
-        return {"test": "test exact de Fisher", "p": float(stats.fisher_exact(table)[1])}
-    return {"test": "khi-deux", "stat": round(float(chi2), 2), "p": float(p)}
+    chi2, p, _, attendus = stats.chi2_contingency(table, correction=False)
+    N = n_a + n_b
+    v = (chi2 / N) ** 0.5
+    critique = stats.chi2.ppf(1 - SEUIL, 1)
+    puissance = 1 - stats.ncx2.cdf(critique, 1, N * 0.3 ** 2)     # effet moyen : w = 0,3
+    return {"test": "chi²", "stat": round(float(chi2), 2), "p": float(p),
+            "effet_nom": "V de Cramer", "effet": round(float(v), 2),
+            "effet_niveau": niveau_effet(v, (0.1, 0.3, 0.5)),
+            "puissance": round(float(puissance), 2),
+            "condition": bool(attendus.min() >= 5)}
 
 
 def test_quantite(xa, xb):
-    """Welch (moyennes) + Mann-Whitney (rangs) ; None si un groupe a moins de 5 valeurs."""
+    """Test t de Welch + d de Cohen + Levene ; None si un groupe a moins de 5 valeurs."""
     if len(xa) < 5 or len(xb) < 5:
         return None
     w = stats.ttest_ind(xa, xb, equal_var=False)
-    m = stats.mannwhitneyu(xa, xb, alternative="two-sided")
+    lev = stats.levene(xa, xb)
+    na, nb = len(xa), len(xb)
+    va, vb = stats.tvar(xa), stats.tvar(xb)
+    ecart_commun = (((na - 1) * va + (nb - 1) * vb) / (na + nb - 2)) ** 0.5
+    d = (mean(xa) - mean(xb)) / ecart_commun if ecart_commun else 0
+    ddl = na + nb - 2
+    critique = stats.t.ppf(1 - SEUIL / 2, ddl)
+    ncp = 0.5 * (na * nb / (na + nb)) ** 0.5                     # effet moyen : d = 0,5
+    puissance = 1 - stats.nct.cdf(critique, ddl, ncp) + stats.nct.cdf(-critique, ddl, ncp)
     return {"test": "test t de Welch", "stat": round(float(w.statistic), 2), "p": float(w.pvalue),
-            "controle": "Mann-Whitney", "p_controle": float(m.pvalue)}
+            "effet_nom": "d de Cohen", "effet": round(float(abs(d)), 2),
+            "effet_niveau": niveau_effet(d, (0.2, 0.5, 0.8)),
+            "puissance": round(float(puissance), 2),
+            "levene_p": float(lev.pvalue)}
 
 
 def fr(x, d=0):
@@ -157,8 +184,6 @@ def main():
             plus = None if va is None or vb is None else (A if va > vb else B)
         t["plus_haut"] = plus
         t["sens_attendu"] = plus == t["attendu"]
-        if p is not None and "p_controle" in t:
-            t["accord"] = (p < SEUIL) == (t["p_controle"] < SEUIL)
 
     outils = {c: {nom: round(100 * sum(1 for o in par[c] if nom in o["outils"]) / n[c], 1) if n[c] else 0
                   for nom in REGEX_OUTILS} for c in (A, B)}
@@ -184,7 +209,8 @@ def main():
     print(f"Écrit : {sortie.relative_to(RACINE)} — {n[A]} offres {A}, {n[B]} offres {B}")
     for t in tests:
         p = "—" if t["p"] is None else f"p = {t['p']:.4f}"
-        print(f"  {t['titre']} : {t['test']}, {p}{' (significatif)' if t['significatif'] else ''}")
+        effet = f", {t['effet_nom']} = {t['effet']} ({t['effet_niveau']}), puissance {t['puissance']}" if "effet" in t else ""
+        print(f"  {t['titre']} : {t['test']}, {p}{' (significatif)' if t['significatif'] else ''}{effet}")
 
 
 if __name__ == "__main__":
