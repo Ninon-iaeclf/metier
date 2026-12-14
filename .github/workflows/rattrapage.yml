@@ -30,6 +30,7 @@ jobs:
           git clone --depth 1 https://github.com/VincentFavarin/metier.git "$RUNNER_TEMP/source"
           python scripts/rattrapage.py "$RUNNER_TEMP/source"
           python scripts/resumer.py
+          python scripts/comparer.py
           python scripts/resumer_canaux.py
 
       - name: Enregistrer (commit + push)
