@@ -223,38 +223,28 @@ def main():
                       "valeurs": {c: {"n": n[c], "oui": sum(o[cle] for o in par[c]), "pct": round(pct(c, cle), 1)} for c in (A, B)},
                       **res})
 
-    def ajout_quantite(cle, titre, question, mesure, attendu, unite):
-        x = {c: [o[cle] for o in par[c] if o[cle] is not None] for c in (A, B)}
+    def ajout_quantite(cle, titre, question, mesure, attendu, unite, garde=lambda o: True, nom=None):
+        x = {c: [o[cle] for o in par[c] if o[cle] is not None and garde(o)] for c in (A, B)}
         res = test_quantite(x[A], x[B]) or {"test": "pas assez de valeurs (moins de 5)", "p": None}
-        tests.append({"cle": cle, "titre": titre, "question": question, "mesure": mesure,
+        tests.append({"cle": nom or cle, "titre": titre, "question": question, "mesure": mesure,
                       "attendu": attendu, "type": "quantite", "unite": unite,
                       "valeurs": {c: {"n": len(x[c]), "moyenne": round(mean(x[c]), 1) if x[c] else None,
                                       "mediane": median(x[c]) if x[c] else None} for c in (A, B)},
                       **res})
 
-    ajout_part("cdi", "La stabilité du contrat", "Les chefs de produit ont-ils plus souvent un CDI ?",
+    ajout_part("cdi", "La stabilité du contrat", "Quel métier est le plus souvent proposé en CDI ?",
                "part de CDI parmi les offres en CDI ou CDD", B)
-    ajout_quantite("salaire", "Le salaire", "Les chefs de produit sont-ils mieux payés ?",
-                   "salaire annuel brut, milieu de la fourchette, quand l'offre en affiche un", B, "€")
-    ajout_quantite("exp_ans", "L'expérience demandée", "Demande-t-on plus d'expérience aux chefs de produit ?",
+    ajout_quantite("salaire", "Le salaire en CDI", "Lequel des deux métiers paie le mieux ?",
+                   "salaire annuel brut des offres en CDI, milieu de la fourchette, quand l'offre en affiche un",
+                   B, "€", garde=lambda o: o["cdi"], nom="salaire_cdi")
+    tests[-1]["salaires_cdd"] = {c: sum(1 for o in par[c] if not o["cdi"] and o["salaire"]) for c in (A, B)}
+    ajout_quantite("exp_ans", "L'expérience demandée", "Lequel des deux métiers demande le plus d'expérience ?",
                    "années d'expérience demandées (0 = débutant accepté)", B, "ans")
-    ajout_part("debutant", "La porte d'entrée", "Les offres de chef de projet acceptent-elles plus souvent un débutant ?",
+    ajout_part("debutant", "La porte d'entrée", "Lequel des deux métiers accepte le plus de débutants ?",
                "part des offres qui acceptent un débutant", A)
-    ajout_part("digital", "Les outils digitaux", "Les chefs de projet doivent-ils plus souvent maîtriser des outils digitaux ?",
+    ajout_part("digital", "Les outils digitaux", "Lequel des deux métiers demande le plus la maîtrise des outils digitaux ?",
                "part des offres qui citent au moins un outil digital (" + ", ".join(DIGITAL) + ")", A)
-    ajout_part("idf", "La localisation", "Les postes de chef de projet sont-ils plus souvent en Île-de-France ?",
-               "part des offres situées en Île-de-France", A)
-    connus = {c: [o for o in par[c] if o["employeur"] != "inconnu"] for c in (A, B)}
-    res = test_part(*(x for c in (A, B) for x in (sum(o["employeur"] == "intermediaire" for o in connus[c]), len(connus[c]))))
-    tests.append({"cle": "intermediaire", "titre": "Qui publie l'offre",
-                  "question": "Les offres de chef de produit passent-elles plus souvent par un cabinet de recrutement ou une agence d'intérim ?",
-                  "mesure": "part des offres publiées par un intermédiaire (intérim, cabinet de recrutement), parmi celles dont on connaît l'émetteur",
-                  "attendu": B, "type": "part",
-                  "valeurs": {c: {"n": len(connus[c]), "oui": sum(o["employeur"] == "intermediaire" for o in connus[c]),
-                                  "pct": round(100 * sum(o["employeur"] == "intermediaire" for o in connus[c]) / len(connus[c]), 1) if connus[c] else 0}
-                              for c in (A, B)},
-                  **res})
-    ajout_part("anglais", "L'anglais", "L'anglais est-il plus souvent demandé aux chefs de produit ?",
+    ajout_part("anglais", "L'anglais", "Quel métier demande le plus souvent la maîtrise de l'anglais ?",
                "part des offres qui citent l'anglais", B)
 
     for t in tests:
