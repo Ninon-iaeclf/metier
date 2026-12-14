@@ -1,0 +1,322 @@
+{
+ "date": "2026-12-13",
+ "depuis": "2026-09-22",
+ "seuil": 0.05,
+ "perimetre": "offres France Travail en CDI ou CDD (hors alternance), vues au moins une fois par la veille",
+ "metiers": {
+  "CPMD": {
+   "libelle": "Chef(fe) de projet marketing digital",
+   "n": 78,
+   "cdi": 78.2,
+   "debutant": 29.5,
+   "teletravail": 20.5,
+   "idf": 57.7,
+   "salaires": [
+    20000.0,
+    29500.0,
+    30000.0,
+    34500.0,
+    37500.0,
+    37500.0,
+    37500.0,
+    40000.0,
+    40000.0,
+    40000.0,
+    41500.0,
+    42000.0,
+    42500.0,
+    45000.0,
+    45000.0,
+    45000.0,
+    47500.0,
+    47500.0,
+    50000.0,
+    51000.0,
+    51000.0,
+    52500.0
+   ],
+   "experience": {
+    "0": 23,
+    "1": 4,
+    "2": 16,
+    "3": 15,
+    "4": 3,
+    "5": 11,
+    "6": 2
+   }
+  },
+  "M1703": {
+   "libelle": "Chef(fe) de produit marketing",
+   "n": 77,
+   "cdi": 93.5,
+   "debutant": 15.6,
+   "teletravail": 19.5,
+   "idf": 33.8,
+   "salaires": [
+    30000.0,
+    30900.0,
+    31000.0,
+    31000.0,
+    32500.0,
+    32500.0,
+    32500.0,
+    32500.0,
+    32500.0,
+    32500.0,
+    33500.0,
+    35000.0,
+    35000.0,
+    35000.0,
+    35000.0,
+    37500.0,
+    38000.0,
+    40000.0,
+    42500.0,
+    42500.0,
+    42500.0,
+    42500.0,
+    42500.0,
+    42500.0,
+    45000.0,
+    45000.0,
+    46000.0,
+    46500.0,
+    46500.0,
+    46500.0,
+    50000.0,
+    51000.0,
+    55000.0,
+    56500.0,
+    57500.0,
+    60000.0,
+    60000.0,
+    60000.0,
+    60000.0,
+    70000.0
+   ],
+   "experience": {
+    "0": 12,
+    "1": 13,
+    "2": 4,
+    "3": 19,
+    "4": 1,
+    "5": 13,
+    "6": 13
+   }
+  }
+ },
+ "codes": [
+  "CPMD",
+  "M1703"
+ ],
+ "outils": {
+  "CPMD": {
+   "SEO": 28.2,
+   "SEA / Google Ads": 16.7,
+   "Meta Ads": 5.1,
+   "Google Analytics": 14.1,
+   "HubSpot": 2.6,
+   "CRM / Salesforce": 16.7,
+   "Emailing": 17.9,
+   "Réseaux sociaux": 12.8,
+   "LinkedIn": 0.0,
+   "WordPress": 12.8,
+   "Shopify / e-commerce": 2.6,
+   "Canva": 7.7,
+   "Suite Adobe": 14.1,
+   "Excel": 7.7,
+   "Power BI / Looker": 0.0,
+   "SQL / Python": 1.3,
+   "Marketing automation": 6.4,
+   "IA générative": 24.4,
+   "Anglais": 20.5
+  },
+  "M1703": {
+   "SEO": 2.6,
+   "SEA / Google Ads": 0.0,
+   "Meta Ads": 0.0,
+   "Google Analytics": 0.0,
+   "HubSpot": 0.0,
+   "CRM / Salesforce": 7.8,
+   "Emailing": 1.3,
+   "Réseaux sociaux": 7.8,
+   "LinkedIn": 3.9,
+   "WordPress": 1.3,
+   "Shopify / e-commerce": 11.7,
+   "Canva": 3.9,
+   "Suite Adobe": 3.9,
+   "Excel": 14.3,
+   "Power BI / Looker": 0.0,
+   "SQL / Python": 0.0,
+   "Marketing automation": 3.9,
+   "IA générative": 14.3,
+   "Anglais": 49.4
+  }
+ },
+ "tests": [
+  {
+   "cle": "cdi",
+   "titre": "La stabilité du contrat",
+   "question": "Les chefs de produit ont-ils plus souvent un CDI ?",
+   "mesure": "part de CDI parmi les offres en CDI ou CDD",
+   "attendu": "M1703",
+   "type": "part",
+   "valeurs": {
+    "CPMD": {
+     "n": 78,
+     "oui": 61,
+     "pct": 78.2
+    },
+    "M1703": {
+     "n": 77,
+     "oui": 72,
+     "pct": 93.5
+    }
+   },
+   "test": "khi-deux",
+   "stat": 6.25,
+   "p": 0.0124496009331493,
+   "significatif": true,
+   "plus_haut": "M1703",
+   "sens_attendu": true
+  },
+  {
+   "cle": "salaire",
+   "titre": "Le salaire",
+   "question": "Les chefs de produit sont-ils mieux payés ?",
+   "mesure": "salaire annuel brut, milieu de la fourchette, quand l'offre en affiche un",
+   "attendu": "M1703",
+   "type": "quantite",
+   "unite": "€",
+   "valeurs": {
+    "CPMD": {
+     "n": 22,
+     "moyenne": 41227.3,
+     "mediane": 41750.0
+    },
+    "M1703": {
+     "n": 40,
+     "moyenne": 42935.0,
+     "mediane": 42500.0
+    }
+   },
+   "test": "test t de Welch",
+   "stat": -0.72,
+   "p": 0.47365819469071013,
+   "controle": "Mann-Whitney",
+   "p_controle": 0.8653725807478686,
+   "significatif": false,
+   "plus_haut": "M1703",
+   "sens_attendu": true,
+   "accord": true
+  },
+  {
+   "cle": "exp_ans",
+   "titre": "L'expérience demandée",
+   "question": "Demande-t-on plus d'expérience aux chefs de produit ?",
+   "mesure": "années d'expérience demandées (0 = débutant accepté)",
+   "attendu": "M1703",
+   "type": "quantite",
+   "unite": "ans",
+   "valeurs": {
+    "CPMD": {
+     "n": 74,
+     "moyenne": 2.2,
+     "mediane": 2.0
+    },
+    "M1703": {
+     "n": 75,
+     "moyenne": 3.1,
+     "mediane": 3
+    }
+   },
+   "test": "test t de Welch",
+   "stat": -2.71,
+   "p": 0.00763101181373338,
+   "controle": "Mann-Whitney",
+   "p_controle": 0.011001062882089043,
+   "significatif": true,
+   "plus_haut": "M1703",
+   "sens_attendu": true,
+   "accord": true
+  },
+  {
+   "cle": "debutant",
+   "titre": "La porte d'entrée",
+   "question": "Les offres de chef de projet acceptent-elles plus souvent un débutant ?",
+   "mesure": "part des offres qui acceptent un débutant",
+   "attendu": "CPMD",
+   "type": "part",
+   "valeurs": {
+    "CPMD": {
+     "n": 78,
+     "oui": 23,
+     "pct": 29.5
+    },
+    "M1703": {
+     "n": 77,
+     "oui": 12,
+     "pct": 15.6
+    }
+   },
+   "test": "khi-deux",
+   "stat": 3.53,
+   "p": 0.06041927502829797,
+   "significatif": false,
+   "plus_haut": "CPMD",
+   "sens_attendu": true
+  },
+  {
+   "cle": "digital",
+   "titre": "Les outils digitaux",
+   "question": "Les chefs de projet doivent-ils plus souvent maîtriser des outils digitaux ?",
+   "mesure": "part des offres qui citent au moins un outil digital (SEO, SEA / Google Ads, Meta Ads, Google Analytics, HubSpot, Emailing, Réseaux sociaux, Marketing automation, Shopify / e-commerce)",
+   "attendu": "CPMD",
+   "type": "part",
+   "valeurs": {
+    "CPMD": {
+     "n": 78,
+     "oui": 38,
+     "pct": 48.7
+    },
+    "M1703": {
+     "n": 77,
+     "oui": 17,
+     "pct": 22.1
+    }
+   },
+   "test": "khi-deux",
+   "stat": 10.88,
+   "p": 0.0009738011003109474,
+   "significatif": true,
+   "plus_haut": "CPMD",
+   "sens_attendu": true
+  },
+  {
+   "cle": "anglais",
+   "titre": "L'anglais",
+   "question": "L'anglais est-il plus souvent demandé aux chefs de produit ?",
+   "mesure": "part des offres qui citent l'anglais",
+   "attendu": "M1703",
+   "type": "part",
+   "valeurs": {
+    "CPMD": {
+     "n": 78,
+     "oui": 16,
+     "pct": 20.5
+    },
+    "M1703": {
+     "n": 77,
+     "oui": 38,
+     "pct": 49.4
+    }
+   },
+   "test": "khi-deux",
+   "stat": 12.95,
+   "p": 0.0003194376607489328,
+   "significatif": true,
+   "plus_haut": "M1703",
+   "sens_attendu": true
+  }
+ ]
+}
