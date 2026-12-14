@@ -51,7 +51,7 @@
    "cdi": 93.5,
    "debutant": 15.6,
    "teletravail": 19.5,
-   "idf": 33.8,
+   "idf": 35.1,
    "salaires": [
     30000.0,
     30900.0,
@@ -109,6 +109,80 @@
   "CPMD",
   "M1703"
  ],
+ "regions": {
+  "CPMD": {
+   "Île-de-France": 45,
+   "Occitanie": 7,
+   "Provence-Alpes-Côte d'Azur": 6,
+   "Auvergne-Rhône-Alpes": 5,
+   "Centre-Val de Loire": 3,
+   "Pays de la Loire": 3,
+   "Nouvelle-Aquitaine": 2,
+   "Grand Est": 2,
+   "Bretagne": 2,
+   "Hauts-de-France": 2,
+   "Outre-mer": 1
+  },
+  "M1703": {
+   "Île-de-France": 27,
+   "Auvergne-Rhône-Alpes": 11,
+   "Hauts-de-France": 8,
+   "Pays de la Loire": 7,
+   "Provence-Alpes-Côte d'Azur": 6,
+   "Occitanie": 5,
+   "Grand Est": 5,
+   "Nouvelle-Aquitaine": 4,
+   "Centre-Val de Loire": 3,
+   "Bourgogne-Franche-Comté": 1
+  }
+ },
+ "employeurs": {
+  "CPMD": {
+   "inconnu": 29,
+   "direct": 39,
+   "intermediaire": 10
+  },
+  "M1703": {
+   "direct": 23,
+   "inconnu": 23,
+   "intermediaire": 31
+  }
+ },
+ "tailles": {
+  "CPMD": {
+   "Moins de 50 salariés": 13,
+   "50 à 249 salariés": 4,
+   "250 salariés et plus": 5,
+   "Non précisé": 56
+  },
+  "M1703": {
+   "Moins de 50 salariés": 17,
+   "50 à 249 salariés": 10,
+   "250 salariés et plus": 10,
+   "Non précisé": 40
+  }
+ },
+ "secteurs": {
+  "CPMD": {
+   "Non précisé": 44,
+   "Conseil et services aux entreprises": 12,
+   "Industrie": 6,
+   "Public, enseignement, associations": 4,
+   "Banque, assurance, immobilier": 3,
+   "Intérim et placement": 3,
+   "Commerce": 3,
+   "Information, communication, informatique": 2,
+   "Autres secteurs": 1
+  },
+  "M1703": {
+   "Non précisé": 37,
+   "Intérim et placement": 10,
+   "Conseil et services aux entreprises": 10,
+   "Industrie": 8,
+   "Commerce": 7,
+   "Information, communication, informatique": 5
+  }
+ },
  "outils": {
   "CPMD": {
    "SEO": 28.2,
@@ -309,6 +383,68 @@
    "condition": true,
    "significatif": true,
    "plus_haut": "CPMD",
+   "sens_attendu": true
+  },
+  {
+   "cle": "idf",
+   "titre": "La localisation",
+   "question": "Les postes de chef de projet sont-ils plus souvent en Île-de-France ?",
+   "mesure": "part des offres situées en Île-de-France",
+   "attendu": "CPMD",
+   "type": "part",
+   "valeurs": {
+    "CPMD": {
+     "n": 78,
+     "oui": 45,
+     "pct": 57.7
+    },
+    "M1703": {
+     "n": 77,
+     "oui": 27,
+     "pct": 35.1
+    }
+   },
+   "test": "chi²",
+   "stat": 7.98,
+   "p": 0.004740658954844066,
+   "effet_nom": "V de Cramer",
+   "effet": 0.23,
+   "effet_niveau": "petit",
+   "puissance": 0.96,
+   "condition": true,
+   "significatif": true,
+   "plus_haut": "CPMD",
+   "sens_attendu": true
+  },
+  {
+   "cle": "intermediaire",
+   "titre": "Qui publie l'offre",
+   "question": "Les offres de chef de produit passent-elles plus souvent par un cabinet de recrutement ou une agence d'intérim ?",
+   "mesure": "part des offres publiées par un intermédiaire (intérim, cabinet de recrutement), parmi celles dont on connaît l'émetteur",
+   "attendu": "M1703",
+   "type": "part",
+   "valeurs": {
+    "CPMD": {
+     "n": 49,
+     "oui": 10,
+     "pct": 20.4
+    },
+    "M1703": {
+     "n": 54,
+     "oui": 31,
+     "pct": 57.4
+    }
+   },
+   "test": "chi²",
+   "stat": 14.68,
+   "p": 0.00012759395098697448,
+   "effet_nom": "V de Cramer",
+   "effet": 0.38,
+   "effet_niveau": "moyen",
+   "puissance": 0.86,
+   "condition": true,
+   "significatif": true,
+   "plus_haut": "M1703",
    "sens_attendu": true
   },
   {
