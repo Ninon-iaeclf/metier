@@ -1,35 +1,35 @@
 {
  "code": "lba",
  "libelle": "La bonne alternance",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "source": "API La bonne alternance (api.apprentissage.beta.gouv.fr) — /job/v1/search",
  "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
  "appels": 8,
  "tronques": [],
- "n": 17,
- "postes": 26,
+ "n": 16,
+ "postes": 25,
  "par_metier": {
   "CPMD": 0,
   "M1716": 3,
   "M1705": 5,
   "M1703": 1,
-  "M1620": 6,
+  "M1620": 5,
   "M1706": 0,
   "M1430": 1,
   "M1711": 1
  },
  "contrats": {
-  "Apprentissage": 14,
+  "Apprentissage": 13,
   "Apprentissage ou professionnalisation": 2,
   "Professionnalisation": 1
  },
  "diplome": {
-  "inconnu": 12,
+  "inconnu": 11,
   "7": 3,
   "6": 2
  },
  "sources": {
-  "France Travail": 11,
+  "France Travail": 10,
   "offres_emploi_lba": 4,
   "Meteojob": 1,
   "Wink": 1
@@ -43,7 +43,6 @@
   "43": 1,
   "68": 1,
   "44": 1,
-  "974": 1,
   "78": 1
  },
  "zones": {
@@ -52,25 +51,25 @@
   "Île-de-France": 9
  },
  "fraicheur": {
-  "7 à 30 jours": 7,
-  "1 à 3 mois": 6,
-  "moins de 7 jours": 3,
+  "1 à 3 mois": 7,
+  "7 à 30 jours": 6,
+  "moins de 7 jours": 2,
   "plus de 3 mois": 1
  },
  "teletravail": {
-  "non précisé": 16,
+  "non précisé": 15,
   "hybrid": 1
  },
  "taille": {
   "non précisée": 6,
   "10 à 19 salariés": 2,
   "6 à 9 salariés": 2,
-  "3 à 5 salariés": 2,
   "10 000 salariés et plus": 2,
   "Non diffusé": 1,
+  "3 à 5 salariés": 1,
   "100 à 199 salariés": 1,
   "50 à 99 salariés": 1
  },
- "venues_de_france_travail": 11,
+ "venues_de_france_travail": 10,
  "retrouvees_dans_france_travail": 10
 }
