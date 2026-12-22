@@ -1,16 +1,16 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "depuis": "2026-09-22",
  "seuil": 0.05,
  "perimetre": "offres France Travail en CDI ou CDD (hors alternance), vues au moins une fois par la veille",
  "metiers": {
   "CPMD": {
    "libelle": "Chef(fe) de projet marketing digital",
-   "n": 87,
-   "cdi": 79.3,
-   "debutant": 31.0,
-   "teletravail": 19.5,
-   "idf": 58.6,
+   "n": 88,
+   "cdi": 79.5,
+   "debutant": 30.7,
+   "teletravail": 20.5,
+   "idf": 59.1,
    "salaires": [
     20000.0,
     26400.0,
@@ -35,7 +35,8 @@
     50000.0,
     51000.0,
     51000.0,
-    52500.0
+    52500.0,
+    56500.0
    ],
    "experience": {
     "0": 27,
@@ -43,17 +44,17 @@
     "2": 18,
     "3": 16,
     "4": 3,
-    "5": 13,
+    "5": 14,
     "6": 2
    }
   },
   "M1703": {
    "libelle": "Chef(fe) de produit marketing",
-   "n": 81,
-   "cdi": 93.8,
-   "debutant": 14.8,
-   "teletravail": 18.5,
-   "idf": 35.8,
+   "n": 83,
+   "cdi": 94.0,
+   "debutant": 14.5,
+   "teletravail": 18.1,
+   "idf": 36.1,
    "salaires": [
     30000.0,
     30900.0,
@@ -92,6 +93,7 @@
     55000.0,
     56500.0,
     57500.0,
+    57500.0,
     60000.0,
     60000.0,
     60000.0,
@@ -102,7 +104,7 @@
     "0": 12,
     "1": 14,
     "2": 4,
-    "3": 20,
+    "3": 22,
     "4": 1,
     "5": 13,
     "6": 14
@@ -115,7 +117,7 @@
  ],
  "regions": {
   "CPMD": {
-   "Île-de-France": 51,
+   "Île-de-France": 52,
    "Auvergne-Rhône-Alpes": 7,
    "Occitanie": 7,
    "Provence-Alpes-Côte d'Azur": 6,
@@ -128,7 +130,7 @@
    "Outre-mer": 1
   },
   "M1703": {
-   "Île-de-France": 29,
+   "Île-de-France": 30,
    "Auvergne-Rhône-Alpes": 11,
    "Hauts-de-France": 8,
    "Pays de la Loire": 7,
@@ -137,17 +139,18 @@
    "Occitanie": 5,
    "Nouvelle-Aquitaine": 5,
    "Centre-Val de Loire": 3,
-   "Bourgogne-Franche-Comté": 1
+   "Bourgogne-Franche-Comté": 1,
+   "Bretagne": 1
   }
  },
  "employeurs": {
   "CPMD": {
    "inconnu": 33,
-   "direct": 44,
+   "direct": 45,
    "intermediaire": 10
   },
   "M1703": {
-   "direct": 23,
+   "direct": 25,
    "inconnu": 24,
    "intermediaire": 34
   }
@@ -156,14 +159,14 @@
   "CPMD": {
    "Moins de 50 salariés": 15,
    "50 à 249 salariés": 5,
-   "250 salariés et plus": 5,
+   "250 salariés et plus": 6,
    "Non précisé": 62
   },
   "M1703": {
-   "Moins de 50 salariés": 18,
+   "Moins de 50 salariés": 19,
    "50 à 249 salariés": 10,
    "250 salariés et plus": 10,
-   "Non précisé": 43
+   "Non précisé": 44
   }
  },
  "secteurs": {
@@ -175,59 +178,59 @@
    "Public, enseignement, associations": 5,
    "Intérim et placement": 3,
    "Commerce": 3,
-   "Information, communication, informatique": 2,
-   "Autres secteurs": 2
+   "Autres secteurs": 3,
+   "Information, communication, informatique": 2
   },
   "M1703": {
    "Non précisé": 40,
    "Conseil et services aux entreprises": 11,
    "Intérim et placement": 10,
    "Industrie": 8,
-   "Commerce": 7,
-   "Information, communication, informatique": 5
+   "Commerce": 8,
+   "Information, communication, informatique": 6
   }
  },
  "outils": {
   "CPMD": {
-   "SEO": 27.6,
-   "SEA / Google Ads": 17.2,
+   "SEO": 27.3,
+   "SEA / Google Ads": 17.0,
    "Meta Ads": 5.7,
-   "Google Analytics": 16.1,
+   "Google Analytics": 15.9,
    "HubSpot": 2.3,
-   "CRM / Salesforce": 20.7,
-   "Emailing": 17.2,
-   "Réseaux sociaux": 12.6,
+   "CRM / Salesforce": 20.5,
+   "Emailing": 17.0,
+   "Réseaux sociaux": 12.5,
    "LinkedIn": 0.0,
-   "WordPress": 12.6,
+   "WordPress": 12.5,
    "Shopify / e-commerce": 2.3,
-   "Canva": 6.9,
-   "Suite Adobe": 12.6,
-   "Excel": 6.9,
+   "Canva": 6.8,
+   "Suite Adobe": 12.5,
+   "Excel": 8.0,
    "Power BI / Looker": 0.0,
    "SQL / Python": 1.1,
-   "Marketing automation": 9.2,
-   "IA générative": 23.0,
-   "Anglais": 18.4
+   "Marketing automation": 9.1,
+   "IA générative": 22.7,
+   "Anglais": 19.3
   },
   "M1703": {
-   "SEO": 2.5,
+   "SEO": 2.4,
    "SEA / Google Ads": 0.0,
    "Meta Ads": 0.0,
    "Google Analytics": 0.0,
    "HubSpot": 0.0,
-   "CRM / Salesforce": 7.4,
+   "CRM / Salesforce": 7.2,
    "Emailing": 1.2,
-   "Réseaux sociaux": 7.4,
-   "LinkedIn": 3.7,
+   "Réseaux sociaux": 7.2,
+   "LinkedIn": 3.6,
    "WordPress": 1.2,
-   "Shopify / e-commerce": 11.1,
-   "Canva": 3.7,
-   "Suite Adobe": 3.7,
-   "Excel": 13.6,
+   "Shopify / e-commerce": 10.8,
+   "Canva": 3.6,
+   "Suite Adobe": 3.6,
+   "Excel": 14.5,
    "Power BI / Looker": 0.0,
    "SQL / Python": 0.0,
-   "Marketing automation": 3.7,
-   "IA générative": 13.6,
+   "Marketing automation": 3.6,
+   "IA générative": 14.5,
    "Anglais": 49.4
   }
  },
@@ -241,23 +244,23 @@
    "type": "part",
    "valeurs": {
     "CPMD": {
-     "n": 87,
-     "oui": 69,
-     "pct": 79.3
+     "n": 88,
+     "oui": 70,
+     "pct": 79.5
     },
     "M1703": {
-     "n": 81,
-     "oui": 76,
-     "pct": 93.8
+     "n": 83,
+     "oui": 78,
+     "pct": 94.0
     }
    },
    "test": "chi²",
-   "stat": 7.48,
-   "p": 0.006235296389747353,
+   "stat": 7.64,
+   "p": 0.0057069180423091415,
    "effet_nom": "V de Cramer",
    "effet": 0.21,
    "effet_niveau": "petit",
-   "puissance": 0.97,
+   "puissance": 0.98,
    "condition": true,
    "significatif": true,
    "plus_haut": "M1703",
@@ -273,24 +276,24 @@
    "unite": "€",
    "valeurs": {
     "CPMD": {
-     "n": 19,
-     "moyenne": 41602.6,
-     "mediane": 41500.0
+     "n": 20,
+     "moyenne": 42347.5,
+     "mediane": 41750.0
     },
     "M1703": {
-     "n": 39,
-     "moyenne": 43176.9,
+     "n": 40,
+     "moyenne": 43535.0,
      "mediane": 42500.0
     }
    },
    "test": "test t de Welch",
-   "stat": -0.66,
-   "p": 0.5099011362253786,
+   "stat": -0.49,
+   "p": 0.6266904399319424,
    "effet_nom": "d de Cohen",
-   "effet": 0.16,
+   "effet": 0.12,
    "effet_niveau": "négligeable",
-   "puissance": 0.42,
-   "levene_p": 0.09913205118204982,
+   "puissance": 0.43,
+   "levene_p": 0.13896358260613345,
    "salaires_cdd": {
     "CPMD": 5,
     "M1703": 3
@@ -309,24 +312,24 @@
    "unite": "ans",
    "valeurs": {
     "CPMD": {
-     "n": 83,
-     "moyenne": 2.1,
-     "mediane": 2
+     "n": 84,
+     "moyenne": 2.2,
+     "mediane": 2.0
     },
     "M1703": {
-     "n": 78,
+     "n": 80,
      "moyenne": 3.1,
      "mediane": 3.0
     }
    },
    "test": "test t de Welch",
-   "stat": -2.92,
-   "p": 0.004090330398492394,
+   "stat": -2.85,
+   "p": 0.004974171288695848,
    "effet_nom": "d de Cohen",
-   "effet": 0.46,
+   "effet": 0.45,
    "effet_niveau": "petit",
-   "puissance": 0.88,
-   "levene_p": 0.0942508132636278,
+   "puissance": 0.89,
+   "levene_p": 0.17282128971143643,
    "significatif": true,
    "plus_haut": "M1703",
    "sens_attendu": true
@@ -340,23 +343,23 @@
    "type": "part",
    "valeurs": {
     "CPMD": {
-     "n": 87,
+     "n": 88,
      "oui": 27,
-     "pct": 31.0
+     "pct": 30.7
     },
     "M1703": {
-     "n": 81,
+     "n": 83,
      "oui": 12,
-     "pct": 14.8
+     "pct": 14.5
     }
    },
    "test": "chi²",
-   "stat": 6.19,
-   "p": 0.012841986671223288,
+   "stat": 6.39,
+   "p": 0.011501956223623499,
    "effet_nom": "V de Cramer",
    "effet": 0.19,
    "effet_niveau": "petit",
-   "puissance": 0.97,
+   "puissance": 0.98,
    "condition": true,
    "significatif": true,
    "plus_haut": "CPMD",
@@ -371,23 +374,23 @@
    "type": "part",
    "valeurs": {
     "CPMD": {
-     "n": 87,
+     "n": 88,
      "oui": 43,
-     "pct": 49.4
+     "pct": 48.9
     },
     "M1703": {
-     "n": 81,
+     "n": 83,
      "oui": 17,
-     "pct": 21.0
+     "pct": 20.5
     }
    },
    "test": "chi²",
-   "stat": 14.77,
-   "p": 0.00012113527921960109,
+   "stat": 15.11,
+   "p": 0.0001016205523752297,
    "effet_nom": "V de Cramer",
    "effet": 0.3,
    "effet_niveau": "petit",
-   "puissance": 0.97,
+   "puissance": 0.98,
    "condition": true,
    "significatif": true,
    "plus_haut": "CPMD",
@@ -402,23 +405,23 @@
    "type": "part",
    "valeurs": {
     "CPMD": {
-     "n": 87,
-     "oui": 16,
-     "pct": 18.4
+     "n": 88,
+     "oui": 17,
+     "pct": 19.3
     },
     "M1703": {
-     "n": 81,
-     "oui": 40,
+     "n": 83,
+     "oui": 41,
      "pct": 49.4
     }
    },
    "test": "chi²",
-   "stat": 18.13,
-   "p": 2.062959923287053e-05,
+   "stat": 17.24,
+   "p": 3.290707697268186e-05,
    "effet_nom": "V de Cramer",
-   "effet": 0.33,
+   "effet": 0.32,
    "effet_niveau": "moyen",
-   "puissance": 0.97,
+   "puissance": 0.98,
    "condition": true,
    "significatif": true,
    "plus_haut": "M1703",
