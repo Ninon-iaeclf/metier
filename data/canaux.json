@@ -197,7 +197,7 @@
   {
    "code": "lba",
    "libelle": "La bonne alternance",
-   "date": "2026-12-24",
+   "date": "2026-12-26",
    "source": "API La bonne alternance (api.apprentissage.beta.gouv.fr) — /job/v1/search",
    "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
    "appels": 8,
@@ -954,6 +954,11 @@
   },
   {
    "date": "2026-12-24",
+   "canal": "lba",
+   "offres": 15
+  },
+  {
+   "date": "2026-12-26",
    "canal": "lba",
    "offres": 15
   }
