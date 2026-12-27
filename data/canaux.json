@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26",
+ "maj": "2026-12-27",
  "metiers": [
   {
    "code": "CPMD",
@@ -38,22 +38,22 @@
   {
    "code": "france-travail",
    "libelle": "France Travail",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "source": "France Travail — API Offres d'emploi v2",
    "requete": "une requête codeROME par métier, France entière",
-   "n": 941,
-   "postes": 957,
+   "n": 934,
+   "postes": 950,
    "par_metier": {
-    "M1430": 242,
+    "M1430": 240,
     "M1620": 107,
     "CPMD": 25,
     "M1703": 14,
-    "M1705": 189,
+    "M1705": 187,
     "M1706": 104,
     "M1711": 34,
-    "M1716": 226
+    "M1716": 223
    },
-   "alternance": 96,
+   "alternance": 94,
    "par_metier_alternance": {
     "M1430": 6,
     "M1620": 32,
@@ -61,51 +61,51 @@
     "M1705": 25,
     "M1706": 2,
     "M1711": 1,
-    "M1716": 22
+    "M1716": 20
    },
    "contrats": {
-    "CDI": 535,
+    "CDI": 530,
     "Indépendant": 184,
-    "Alternance": 96,
+    "Alternance": 94,
     "Intérim": 76,
     "CDD": 50
    },
    "diplome": {
-    "inconnu": 894,
+    "inconnu": 887,
     "7": 20,
     "6": 15,
     "5": 11,
     "3": 1
    },
    "sources": {
-    "France Travail": 941
+    "France Travail": 934
    },
    "departements": {
-    "75": 136,
+    "75": 134,
     "92": 58,
     "69": 38,
     "44": 33,
     "59": 31,
-    "13": 30,
+    "13": 29,
     "inconnu": 28,
     "94": 25,
     "31": 22,
-    "76": 19,
     "77": 19,
+    "76": 18,
     "91": 18,
     "33": 18,
     "97": 18,
-    "06": 17,
     "93": 17,
-    "83": 16,
+    "06": 16,
     "35": 15,
+    "83": 15,
     "78": 15,
     "62": 14,
     "29": 13,
     "49": 12,
+    "67": 11,
     "51": 11,
     "68": 11,
-    "67": 10,
     "95": 10,
     "57": 10,
     "38": 10,
@@ -115,10 +115,10 @@
     "37": 8,
     "10": 8,
     "26": 8,
-    "11": 8,
-    "14": 8,
     "84": 8,
     "74": 7,
+    "14": 7,
+    "11": 7,
     "17": 6,
     "73": 6,
     "42": 6,
@@ -180,17 +180,17 @@
    "zones": {
     "Puy-de-Dôme": 5,
     "Auvergne-Rhône-Alpes": 99,
-    "Île-de-France": 298
+    "Île-de-France": 296
    },
    "fraicheur": {
-    "7 à 30 jours": 632,
-    "moins de 7 jours": 155,
+    "7 à 30 jours": 641,
+    "moins de 7 jours": 138,
     "1 à 3 mois": 123,
-    "plus de 3 mois": 31
+    "plus de 3 mois": 32
    },
    "teletravail": {
-    "non précisé": 865,
-    "mentionné": 76
+    "non précisé": 857,
+    "mentionné": 77
    },
    "salaire_affiche": 239
   },
@@ -741,6 +741,11 @@
    "date": "2026-12-26",
    "canal": "france-travail",
    "offres": 941
+  },
+  {
+   "date": "2026-12-27",
+   "canal": "france-travail",
+   "offres": 934
   },
   {
    "date": "2026-09-29",
