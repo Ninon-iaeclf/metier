@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-28",
  "metiers": [
   {
    "code": "CPMD",
@@ -197,7 +197,7 @@
   {
    "code": "lba",
    "libelle": "La bonne alternance",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "source": "API La bonne alternance (api.apprentissage.beta.gouv.fr) — /job/v1/search",
    "requete": "une recherche par code ROME, France entière, découpée par département quand une source atteint 150 offres",
    "appels": 8,
@@ -246,8 +246,8 @@
     "Île-de-France": 9
    },
    "fraicheur": {
-    "7 à 30 jours": 6,
-    "1 à 3 mois": 5,
+    "1 à 3 mois": 6,
+    "7 à 30 jours": 5,
     "moins de 7 jours": 2,
     "plus de 3 mois": 1
    },
@@ -967,6 +967,11 @@
   },
   {
    "date": "2026-12-27",
+   "canal": "lba",
+   "offres": 14
+  },
+  {
+   "date": "2026-12-28",
    "canal": "lba",
    "offres": 14
   }
