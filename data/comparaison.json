@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-29",
  "depuis": "2026-09-22",
  "seuil": 0.05,
  "perimetre": "offres France Travail en CDI ou CDD (hors alternance), vues au moins une fois par la veille",
@@ -53,11 +53,11 @@
   },
   "M1703": {
    "libelle": "Chef(fe) de produit marketing",
-   "n": 84,
+   "n": 85,
    "cdi": 92.9,
-   "debutant": 14.3,
-   "teletravail": 17.9,
-   "idf": 35.7,
+   "debutant": 14.1,
+   "teletravail": 17.6,
+   "idf": 36.5,
    "salaires": [
     30000.0,
     30900.0,
@@ -98,6 +98,7 @@
     56500.0,
     57500.0,
     57500.0,
+    57500.0,
     60000.0,
     60000.0,
     60000.0,
@@ -108,7 +109,7 @@
     "0": 12,
     "1": 14,
     "2": 4,
-    "3": 22,
+    "3": 23,
     "4": 1,
     "5": 14,
     "6": 14
@@ -134,7 +135,7 @@
    "Outre-mer": 1
   },
   "M1703": {
-   "Île-de-France": 30,
+   "Île-de-France": 31,
    "Auvergne-Rhône-Alpes": 11,
    "Pays de la Loire": 8,
    "Hauts-de-France": 8,
@@ -154,7 +155,7 @@
    "intermediaire": 10
   },
   "M1703": {
-   "direct": 26,
+   "direct": 27,
    "inconnu": 24,
    "intermediaire": 34
   }
@@ -167,7 +168,7 @@
    "Non précisé": 64
   },
   "M1703": {
-   "Moins de 50 salariés": 19,
+   "Moins de 50 salariés": 20,
    "50 à 249 salariés": 11,
    "250 salariés et plus": 10,
    "Non précisé": 44
@@ -191,7 +192,7 @@
    "Intérim et placement": 10,
    "Commerce": 9,
    "Industrie": 8,
-   "Information, communication, informatique": 6
+   "Information, communication, informatique": 7
   }
  },
  "outils": {
@@ -225,17 +226,17 @@
    "CRM / Salesforce": 7.1,
    "Emailing": 1.2,
    "Réseaux sociaux": 7.1,
-   "LinkedIn": 3.6,
+   "LinkedIn": 3.5,
    "WordPress": 1.2,
-   "Shopify / e-commerce": 10.7,
-   "Canva": 3.6,
-   "Suite Adobe": 3.6,
-   "Excel": 14.3,
+   "Shopify / e-commerce": 10.6,
+   "Canva": 3.5,
+   "Suite Adobe": 3.5,
+   "Excel": 15.3,
    "Power BI / Looker": 0.0,
    "SQL / Python": 0.0,
-   "Marketing automation": 3.6,
-   "IA générative": 14.3,
-   "Anglais": 50.0
+   "Marketing automation": 3.5,
+   "IA générative": 15.3,
+   "Anglais": 50.6
   }
  },
  "tests": [
@@ -253,14 +254,14 @@
      "pct": 78.7
     },
     "M1703": {
-     "n": 84,
-     "oui": 78,
+     "n": 85,
+     "oui": 79,
      "pct": 92.9
     }
    },
    "test": "chi²",
-   "stat": 7.1,
-   "p": 0.007689712813432649,
+   "stat": 7.27,
+   "p": 0.007020490036902364,
    "effet_nom": "V de Cramer",
    "effet": 0.2,
    "effet_niveau": "petit",
@@ -285,19 +286,19 @@
      "mediane": 41750.0
     },
     "M1703": {
-     "n": 40,
-     "moyenne": 43535.0,
+     "n": 41,
+     "moyenne": 43875.6,
      "mediane": 42500.0
     }
    },
    "test": "test t de Welch",
-   "stat": -0.57,
-   "p": 0.5699194417717924,
+   "stat": -0.72,
+   "p": 0.476127127513438,
    "effet_nom": "d de Cohen",
-   "effet": 0.14,
+   "effet": 0.17,
    "effet_niveau": "négligeable",
    "puissance": 0.46,
-   "levene_p": 0.13140590317130801,
+   "levene_p": 0.10666196669409916,
    "salaires_cdd": {
     "CPMD": 6,
     "M1703": 4
@@ -321,19 +322,19 @@
      "mediane": 2
     },
     "M1703": {
-     "n": 81,
+     "n": 82,
      "moyenne": 3.2,
-     "mediane": 3
+     "mediane": 3.0
     }
    },
    "test": "test t de Welch",
-   "stat": -3.19,
-   "p": 0.0017133422452235507,
+   "stat": -3.21,
+   "p": 0.0016077444953355366,
    "effet_nom": "d de Cohen",
    "effet": 0.5,
    "effet_niveau": "petit",
    "puissance": 0.9,
-   "levene_p": 0.1508709174561366,
+   "levene_p": 0.18565726542318015,
    "significatif": true,
    "plus_haut": "M1703",
    "sens_attendu": true
@@ -352,14 +353,14 @@
      "pct": 30.9
     },
     "M1703": {
-     "n": 84,
+     "n": 85,
      "oui": 12,
-     "pct": 14.3
+     "pct": 14.1
     }
    },
    "test": "chi²",
-   "stat": 6.87,
-   "p": 0.008783542990851587,
+   "stat": 7.08,
+   "p": 0.007803920827237825,
    "effet_nom": "V de Cramer",
    "effet": 0.2,
    "effet_niveau": "petit",
@@ -383,14 +384,14 @@
      "pct": 51.1
     },
     "M1703": {
-     "n": 84,
+     "n": 85,
      "oui": 17,
-     "pct": 20.2
+     "pct": 20.0
     }
    },
    "test": "chi²",
-   "stat": 18.18,
-   "p": 2.006766855261831e-05,
+   "stat": 18.62,
+   "p": 1.5913693428376305e-05,
    "effet_nom": "V de Cramer",
    "effet": 0.32,
    "effet_niveau": "moyen",
@@ -414,14 +415,14 @@
      "pct": 18.1
     },
     "M1703": {
-     "n": 84,
-     "oui": 42,
-     "pct": 50.0
+     "n": 85,
+     "oui": 43,
+     "pct": 50.6
     }
    },
    "test": "chi²",
-   "stat": 20.39,
-   "p": 6.316246692420221e-06,
+   "stat": 21.16,
+   "p": 4.221014633655825e-06,
    "effet_nom": "V de Cramer",
    "effet": 0.34,
    "effet_niveau": "moyen",
